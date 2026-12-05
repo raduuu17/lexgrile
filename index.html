@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lex·Grile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* Lex·Grile, versiunea finală (direcția „Codul”).
+   Cerneală #14211E, Verde Cod #0A4B40, Mediu #4F9A86, Slab #F2A33A (text #8F4A00), Nestudiat #E1E6E3.
+   Archivo: cuvintele la lățime normală, cifrele înguste. Spațiere pe grilă de 8px. */
+:root{
+  --ink:#14211E; --ink-2:#56645F; --ink-3:#8A9792;
+  --cod:#0A4B40; --cod-2:#083D34; --mid:#4F9A86; --weak:#F2A33A; --weak-ink:#8F4A00;
+  --empty:#E1E6E3; --tint:#F1F5F3; --tint-2:#DCE7E1; --line:#E1E7E4; --line-2:#C6D1CC;
+  --warn-bg:#FCEBD0;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --tab-h:64px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-stretch:100%;
+  font-size:16px;line-height:24px;font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cod);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:20px;height:20px}
+
+.n{font-stretch:62%;font-weight:800;letter-spacing:-.01em}
+h1,h2,h3{margin:0;font-stretch:94%;font-weight:620;letter-spacing:-.015em}
+.h1{font-size:32px;line-height:40px;letter-spacing:-.025em}
+.h2{font-size:20px;line-height:28px}
+.small{font-size:14px;line-height:20px}
+.muted{color:var(--ink-2)}
+.label{font-size:13px;line-height:16px;font-weight:500;color:var(--ink-2);font-stretch:108%}
+
+/* butoane */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;
+  border:1px solid transparent;font-weight:600;font-size:16px;line-height:24px;text-decoration:none;cursor:pointer;
+  transition:background-color .12s ease,border-color .12s ease,transform .08s ease}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cod)}
+.btn-primary{background:var(--cod);color:#fff}
+.btn-primary:hover{background:var(--cod-2)}
+.btn-primary:disabled{background:var(--line-2);cursor:not-allowed;transform:none}
+.btn-secondary{background:#fff;border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--tint);border-color:var(--ink-3)}
+.btn-tint{background:var(--tint);color:var(--cod)}
+.btn-tint:hover{background:var(--tint-2)}
+.btn-sm{min-height:44px;padding:0 16px;font-size:15px;border-radius:8px}
+.btn-block{width:100%}
+.link{background:none;border:0;padding:12px 4px;min-height:44px;color:var(--ink-2);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:var(--ink)}
+.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;border:0;background:transparent;cursor:pointer;color:var(--ink-2)}
+.icon-btn:hover{background:var(--tint);color:var(--ink)}
+
+/* ---------- cadru ---------- */
+.topnav{display:none}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
+  height:calc(var(--tab-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;
+  color:var(--ink-3);font-size:12px;line-height:16px;font-weight:500}
+.tabbar a[aria-current]{color:var(--cod);font-weight:600}
+.tabbar a:active{background:var(--tint)}
+main{padding:24px 16px calc(var(--tab-h) + 48px)}
+.screen{display:none;max-width:720px;margin:0 auto}
+.screen.on{display:block}
+body.focus .tabbar,body.focus .topnav{display:none}
+body.focus main{padding-top:0;padding-bottom:48px}
+
+/* ---------- Acasă ---------- */
+.greet .label{display:block;margin-bottom:8px}
+.today{margin-top:24px;background:var(--cod);color:#fff;border-radius:16px;padding:24px}
+.today h2{font-size:24px;line-height:32px;font-weight:620;letter-spacing:-.02em}
+.today p{margin:8px 0 24px;color:rgba(255,255,255,.82);font-size:16px;line-height:24px}
+.today .btn{background:#fff;color:var(--cod);width:100%;min-height:52px;font-size:17px}
+.today .btn:hover{background:#E9F1ED}
+.today .btn .glyph{display:grid;grid-template-columns:repeat(2,5px);gap:2px}
+.today .btn .glyph b{width:5px;height:5px;background:var(--cod)}
+.today .btn .glyph b:nth-child(4){background:var(--weak)}
+.goal{margin-top:24px}
+.goal-row{display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:rgba(255,255,255,.82)}
+.goal-row b{color:#fff;font-weight:600}
+.goal-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin-top:8px;overflow:hidden}
+.goal-bar i{display:block;height:100%;width:70%;background:#fff;border-radius:2px}
+
+.facts{list-style:none;margin:16px 0 0;padding:0}
+.facts li + li{border-top:1px solid var(--line)}
+.fact{display:flex;align-items:center;gap:16px;min-height:64px;padding:12px 4px;text-decoration:none}
+a.fact:hover{background:var(--tint)}
+.fact .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--tint);color:var(--cod);flex:none}
+.fact .tx{flex:1;min-width:0}
+.fact .t1{display:block;font-size:16px;line-height:24px}
+.fact .t1 b{font-weight:600}
+.fact .t2{display:block;font-size:14px;line-height:20px;color:var(--ink-2)}
+.fact .chev{color:var(--ink-3)}
+.tag{display:inline-block;font-size:12px;line-height:16px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--tint);color:var(--cod);margin-left:4px;vertical-align:1px}
+
+.sec{margin-top:40px}
+.sec > h2{margin-bottom:8px}
+.recs{list-style:none;margin:0;padding:0}
+.recs li + li{border-top:1px solid var(--line)}
+.rec{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 0}
+.rec .cell{width:12px;height:12px;flex:none}
+.cell.s1{background:var(--weak)} .cell.s2{background:var(--mid)} .cell.s3{background:var(--cod)}
+.rec .tx{flex:1;min-width:0}
+.rec .t1{display:block;font-weight:600;font-size:16px;line-height:24px}
+.rec .t2{display:block;font-size:14px;line-height:20px;color:var(--ink-2)}
+
+/* ---------- Sesiune / Rezultat ---------- */
+.shead{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);margin:0 -16px;padding:8px 16px 0}
+.shead-row{display:flex;align-items:center;gap:8px;min-height:48px}
+.exit{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 6px;border-radius:10px;border:0;background:transparent;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+.exit:hover{background:var(--tint)}
+.scount{margin-left:auto;font-size:14px;line-height:20px;color:var(--ink-2)}
+.scount b{color:var(--ink);font-weight:600}
+.sbar{height:3px;background:var(--line);border-radius:2px;margin:8px 0 0;overflow:hidden}
+.sbar i{display:block;height:100%;width:calc(13/38*100%);background:var(--cod);transition:width .3s var(--ease)}
+[data-state=revealed] .sbar i{width:calc(14/38*100%)}
+.crumb{margin:24px 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
+.crumb .src{display:block;font-size:13px;line-height:16px;color:var(--ink-3);margin-top:2px}
+.qtext{margin:8px 0 24px;font-size:26px;line-height:34px;font-weight:620;font-stretch:94%;letter-spacing:-.02em}
+
+.opts{border:0;margin:0;padding:0;display:grid;gap:12px}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:16px;padding:16px;min-height:72px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;transition:border-color .12s ease,background-color .12s ease}
+.opt:hover{border-color:var(--line-2)}
+.opt:active{background:var(--tint)}
+.opt:has(input:checked){border-color:var(--ink);background:#FAFCFB}
+.opt:has(input:focus-visible){box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cod)}
+.letter{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1.5px solid var(--line-2);font-stretch:62%;font-weight:800;font-size:20px;line-height:20px;color:var(--ink-2)}
+.opt:has(input:checked) .letter{background:var(--ink);border-color:var(--ink);color:#fff}
+.otext{display:block;font-size:17px;line-height:26px;padding-top:5px}
+.ostatus,.oexp,.otoggle{display:none}
+
+.conf{margin-top:32px}
+.conf-l{display:block;font-size:15px;line-height:20px;font-weight:600;margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips label{position:relative;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--line-2);font-size:15px;font-weight:500;transition:background-color .12s ease,border-color .12s ease,color .12s ease}
+.chips label:hover span{border-color:var(--ink-3)}
+.chips input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible + span{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cod)}
+.submitbar{position:sticky;bottom:0;margin:32px -16px 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 24%)}
+.submitbar .hint{display:block;text-align:center;margin-top:8px;font-size:13px;line-height:16px;color:var(--ink-2)}
+
+/* rezultat */
+.verdict{display:none;margin:16px 0 24px}
+.vmark{display:flex;align-items:center;gap:12px}
+.vcell{width:16px;height:16px;background:var(--weak)}
+.verdict.ok .vcell{background:var(--cod)}
+.vword{font-stretch:62%;font-weight:850;font-size:56px;line-height:56px;letter-spacing:-.025em}
+.vsum{margin:8px 0 0;font-size:17px;line-height:26px}
+.vnote{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
+[data-state=revealed] .verdict{display:block}
+[data-state=revealed] .pre{display:none!important}
+[data-state=answering] .post{display:none!important}
+[data-state=revealed] .opt{cursor:default;border-color:var(--line);background:#fff}
+[data-state=revealed] .opt:active{background:#fff}
+#quiz[data-state=revealed] .r-ok .letter{background:var(--cod);border-color:var(--cod);color:#fff}
+#quiz[data-state=revealed] .r-ko .letter{background:var(--weak);border-color:var(--weak);color:var(--ink)}
+#quiz[data-state=revealed] .r-miss .letter{background:#fff;border:2px solid var(--cod);color:var(--cod)}
+#quiz[data-state=revealed] .r-none .letter{background:#fff;border-color:var(--line);color:var(--ink-3)}
+#quiz[data-state=revealed] .r-ko{border-color:#F3C98A}
+[data-state=revealed] .r-none .otext{color:var(--ink-2)}
+[data-state=revealed] .ostatus{display:block;margin-top:8px;font-size:14px;line-height:20px;font-weight:600}
+.r-ok .ostatus,.r-miss .ostatus{color:var(--cod)} .r-ko .ostatus{color:var(--weak-ink)} .r-none .ostatus{color:var(--ink-2)}
+[data-state=revealed] .otoggle{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:4px 0 -8px -8px;padding:0 8px;border:0;background:none;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink-2);cursor:pointer}
+.otoggle:hover{background:var(--tint);color:var(--ink)}
+.otoggle svg{transition:transform .15s ease}
+.otoggle[aria-expanded=true] svg{transform:rotate(90deg)}
+[data-state=revealed] .oexp.open{display:block;margin-top:4px;font-size:16px;line-height:24px}
+.oexp b{font-weight:600}
+.artbtn{margin-top:24px}
+.ai{display:none;margin-top:16px;padding:16px;border-radius:12px;background:var(--tint)}
+.ai.on{display:block}
+.ai p{margin:0}
+.ai .label{display:block;margin-bottom:8px}
+.ai .foot{margin-top:8px;font-size:13px;line-height:16px;color:var(--ink-2)}
+.ractions{margin-top:24px;display:grid;gap:8px}
+.ractions .row{display:flex;gap:8px}
+.ractions .row .btn{flex:1 1 auto;white-space:nowrap;padding:0 16px}
+.ractions .link{justify-self:center}
+
+/* reveal: calm, scurt */
+@keyframes tileIn{from{transform:scale(.7);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(4px)}}
+@keyframes vIn{from{opacity:0;transform:scale(1.08)}}
+.anim .letter{animation:tileIn .26s var(--ease) backwards;animation-delay:calc(var(--i)*80ms)}
+.anim .ostatus{animation:up .24s var(--ease) backwards;animation-delay:calc(var(--i)*80ms + 80ms)}
+.anim .vword,.anim .vcell{animation:vIn .3s var(--ease) .26s backwards;transform-origin:0 60%}
+.anim .vsum,.anim .vnote{animation:up .24s var(--ease) .4s backwards}
+
+/* panoul articolului: foaie jos (mobil), sertar (tabletă), coloană (desktop lat) */
+.scrim{position:fixed;inset:0;z-index:39;background:rgba(20,33,30,.42);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.scrim.on{opacity:1;pointer-events:auto}
+.art{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;
+  padding:8px 24px calc(32px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .26s var(--ease);
+  container-type:inline-size;visibility:hidden}
+.art.open{transform:none;visibility:visible}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--line-2);margin:0 auto 8px}
+.art-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.art-num{display:flex;flex-direction:column;gap:4px;margin-top:8px;color:var(--cod)}
+.art-art{font-stretch:62%;font-weight:800;font-size:32px;line-height:28px}
+.art-digits{font-stretch:62%;font-weight:850;font-size:clamp(64px,46cqi,168px);line-height:.8;letter-spacing:-.035em;margin-left:-.03em;white-space:nowrap}
+.art h2{margin-top:16px;font-size:22px;line-height:28px}
+.alins{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:4px}
+.alins li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px;padding:8px 12px 8px 8px;border-radius:10px;font-size:16px;line-height:24px}
+.al-n{font-stretch:62%;font-weight:800;font-size:18px;line-height:24px}
+.alins li.err{background:var(--warn-bg)}
+.al-flag{display:none;margin-top:4px;font-size:13px;line-height:16px;font-weight:600;color:var(--weak-ink)}
+.alins li.err .al-flag{display:block}
+.art-meta{margin:16px 0 0;font-size:13px;line-height:20px;color:var(--ink-2)}
+.art-meta b{font-weight:600;color:var(--ink)}
+
+/* ---------- Progres ---------- */
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.card h2{margin-bottom:4px}
+.big{font-size:56px;line-height:56px;margin:16px 0 0}
+.big small{font-size:28px}
+.chart{display:block;max-width:100%;height:auto;margin-top:24px;overflow:visible}
+.chart text{font-family:"Archivo",sans-serif;font-size:12px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.chart .b{fill:var(--ink);font-weight:600}
+.mapwrap{position:relative;margin-top:16px}
+.mapwrap svg{display:block;overflow:visible}
+.c.s0{fill:var(--empty)} .c.s1{fill:var(--weak)} .c.s2{fill:var(--mid)} .c.s3{fill:var(--cod)}
+.ring{fill:none;stroke:var(--ink);stroke-width:1.5}
+.bk{position:absolute;display:flex;align-items:baseline;gap:4px;font-size:12px;line-height:16px;color:var(--ink-2)}
+.bk b{font-stretch:62%;font-weight:800;font-size:18px;line-height:18px;color:var(--ink)}
+.bk.st{flex-direction:column;gap:2px}
+.readout{margin:16px 0 0;min-height:24px;font-size:15px;line-height:24px}
+.readout b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:13px;line-height:16px;color:var(--ink-2)}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;display:inline-block;background:var(--empty)}
+.sw.s1{background:var(--weak)} .sw.s2{background:var(--mid)} .sw.s3{background:var(--cod)}
+.mapmore{margin-top:12px}
+
+.acc{list-style:none;margin:8px 0 0;padding:0}
+.acc > li + li{border-top:1px solid var(--line)}
+.acc-h{display:grid;grid-template-columns:minmax(0,1fr) auto 24px;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 0;border:0;background:none;text-align:left;cursor:pointer}
+.acc-h:hover .acc-name{text-decoration:underline;text-underline-offset:3px}
+.acc-name{font-weight:600;font-size:16px;line-height:24px}
+.acc-pct{font-stretch:62%;font-weight:800;font-size:24px;line-height:24px}
+.acc-pct.w{color:var(--weak-ink)}
+.acc-h svg{color:var(--ink-3);transition:transform .15s ease}
+.acc-h[aria-expanded=true] svg{transform:rotate(90deg)}
+.thin{grid-column:1 / -1;height:4px;border-radius:2px;background:var(--empty);overflow:hidden;margin-top:-4px}
+.thin i{display:block;height:100%;border-radius:2px}
+.thin i.s1{background:var(--weak)} .thin i.s2{background:var(--mid)} .thin i.s3{background:var(--cod)}
+.acc-b{display:none;padding:0 0 16px}
+.acc-b.open{display:block}
+.inst{list-style:none;margin:0;padding:0}
+.inst li{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px;line-height:20px}
+.inst li + li{border-top:1px dashed var(--line)}
+.inst .nm{flex:1}
+.inst .pc{font-weight:600}
+.inst .pc.w{color:var(--weak-ink)}
+.inst.act li{min-height:60px}
+.calib{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em;margin:8px 0 0}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 16px);z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  background:var(--ink);color:#fff;font-size:14px;line-height:20px;padding:12px 16px;border-radius:10px;transition:opacity .18s ease,transform .18s ease;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+body.focus .toast{bottom:24px}
+
+/* ---------- desktop ---------- */
+@media (min-width:861px){
+  .tabbar{display:none}
+  .topnav{display:flex;align-items:center;gap:32px;height:64px;padding:0 32px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px)}
+  .logo{display:flex;align-items:center;gap:8px;font-stretch:92%;font-weight:700;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+  .topnav nav{display:flex;gap:4px}
+  .topnav nav a{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;text-decoration:none;font-size:15px;color:var(--ink-2)}
+  .topnav nav a:hover{background:var(--tint);color:var(--ink)}
+  .topnav nav a[aria-current]{background:var(--tint);color:var(--ink);font-weight:600}
+  .user{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:15px}
+  .user i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--cod);color:#fff;font-style:normal;font-weight:600;font-size:14px}
+  main{padding:56px 32px 96px}
+  .h1{font-size:40px;line-height:48px}
+  .today{padding:32px}
+  .today h2{font-size:28px;line-height:36px}
+  .today .btn{width:auto;padding:0 28px}
+  .shead{margin:0;padding:16px 0 0}
+  .qtext{font-size:30px;line-height:38px}
+  .submitbar{position:static;margin:32px 0 0;padding:0;background:none;display:flex;align-items:center;gap:16px}
+  .submitbar .btn{width:auto;padding:0 28px}
+  .submitbar .hint{margin:0;text-align:left}
+  .ractions{grid-template-columns:auto auto 1fr;align-items:center}
+  .ractions .row{display:contents}
+  .ractions .btn-primary{order:3;justify-self:end;padding:0 28px}
+  .ractions .link{grid-column:1 / -1;justify-self:start;order:4}
+  .art{left:auto;top:0;bottom:0;width:440px;max-height:none;border-radius:0;padding:24px 32px 32px;transform:translateX(105%);box-shadow:-16px 0 48px rgba(20,33,30,.12)}
+  .grab{display:none}
+  .screen[data-screen=progres],.screen[data-screen=materii]{max-width:880px}
+  .card{padding:28px}
+  .toast{bottom:32px}
+}
+@media (min-width:1280px){
+  body[data-route=rezultat] .screen[data-screen=sesiune]{max-width:1184px}
+  body[data-route=rezultat] .qlayout{display:grid;grid-template-columns:minmax(0,720px) 416px;gap:48px;align-items:start}
+  body[data-route=rezultat] .art{position:sticky;top:24px;transform:none;visibility:visible;width:auto;border-radius:16px;background:var(--tint);box-shadow:none;z-index:auto;padding:28px 32px 32px;margin-top:88px}
+  body[data-route=rezultat] .art .icon-btn,body[data-route=rezultat] .artbtn,body[data-route=rezultat] .scrim{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .anim *{animation:none!important}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body data-route="acasa">
+
+<header class="topnav">
+  <a class="logo" href="#acasa"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="9" height="9" fill="#0A4B40"/><rect x="11" width="9" height="9" fill="#0A4B40"/><rect y="11" width="9" height="9" fill="#4F9A86"/><rect x="11" y="11" width="9" height="9" fill="#F2A33A"/></svg>Lex·Grile</a>
+  <nav aria-label="Principal">
+    <a href="#acasa" data-nav="acasa">Acasă</a>
+    <a href="#sesiune" data-nav="sesiune">Exersează</a>
+    <a href="#progres" data-nav="progres">Progres</a>
+    <a href="#materii" data-nav="materii">Materii</a>
+  </nav>
+  <div class="user"><i aria-hidden="true">I</i>Ioana</div>
+</header>
+
+<main>
+<!-- ============ ACASĂ ============ -->
+<section class="screen" data-screen="acasa" aria-labelledby="h-acasa">
+  <div class="greet">
+    <span class="label">Sâmbătă, 5 decembrie</span>
+    <h1 class="h1" id="h-acasa">Bună, Ioana</h1>
+  </div>
+
+  <div class="today">
+    <h2>Azi ai 38 de grile de repetat</h2>
+    <p>Durează cam 25 de minute. Apoi urmează 18 grile noi din Procedură civilă.</p>
+    <a class="btn" href="#sesiune"><span class="glyph" aria-hidden="true"><b></b><b></b><b></b><b></b></span>Începe sesiunea de azi</a>
+    <div class="goal">
+      <div class="goal-row"><span>Obiectivul zilei</span><span><b>42</b> din 60 de grile</span></div>
+      <div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="60" aria-valuenow="42" aria-label="Obiectivul zilei"><i></i></div>
+    </div>
+  </div>
+
+  <ul class="facts">
+    <li><a class="fact" href="#progres">
+      <span class="ic"><svg class="i s" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="m5 15 4-4 3 3 6-7"/></svg></span>
+      <span class="tx"><span class="t1"><b>Pregătirea ta: 61–70%</b></span><span class="t2">Peste pragul de 60%. Estimare, nu predicție.</span></span>
+      <svg class="i s chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
+    <li><div class="fact">
+      <span class="ic"><svg class="i s" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7" stroke-dasharray="2 2"/></svg></span>
+      <span class="tx"><span class="t1"><b>23 de zile la rând</b></span><span class="t2">Mai ai 2 zile de rezervă.</span></span></div></li>
+    <li><div class="fact">
+      <span class="ic"><svg class="i s" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+      <span class="tx"><span class="t1"><b>Admitere INM 2027</b></span><span class="t2">Peste 214 zile.</span></span></div></li>
+  </ul>
+
+  <div class="sec">
+    <h2 class="h2">Recomandat pentru tine</h2>
+    <ul class="recs">
+      <li class="rec"><i class="cell s1" aria-hidden="true"></i>
+        <span class="tx"><span class="t1">Nulitatea actului juridic</span><span class="t2">Cel mai slab capitol, 48%</span></span>
+        <a class="btn btn-secondary btn-sm" href="#sesiune">Exersează</a></li>
+      <li class="rec"><i class="cell s2" aria-hidden="true"></i>
+        <span class="tx"><span class="t1">Măsurile preventive</span><span class="t2">Nerepetate de 19 zile</span></span>
+        <a class="btn btn-secondary btn-sm" href="#sesiune">Repetă</a></li>
+      <li class="rec"><i class="cell s1" aria-hidden="true"></i>
+        <span class="tx"><span class="t1">Greșeli sigure</span><span class="t2">14 grile greșite deși ai ales „Sigur”</span></span>
+        <a class="btn btn-secondary btn-sm" href="#sesiune">Reia</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SESIUNE + REZULTAT ============ -->
+<section class="screen" data-screen="sesiune">
+  <div class="shead">
+    <div class="shead-row">
+      <a class="exit" href="#acasa"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Ieși</a>
+      <span class="scount">Grila <b>14</b> din 38</span>
+    </div>
+    <div class="sbar" role="progressbar" aria-valuemin="0" aria-valuemax="38" aria-valuenow="14" aria-label="Progresul sesiunii"><i></i></div>
+  </div>
+
+  <div class="qlayout">
+  <div id="quiz" data-state="answering">
+    <p class="crumb">Drept civil › Actul juridic civil › Nulitatea<span class="src">Sursa: Admitere INM 2023</span></p>
+    <h1 class="qtext">Nulitatea relativă a contractului:</h1>
+
+    <div class="verdict" id="verdict" role="status">
+      <div class="vmark"><i class="vcell" aria-hidden="true"></i><span class="vword" id="vword">Greșit</span></div>
+      <p class="vsum" id="vsum"></p>
+      <p class="vnote" id="vnote"></p>
+    </div>
+
+    <fieldset class="opts">
+      <legend class="sr">Bifează variantele corecte</legend>
+      <label class="opt" data-k="A" style="--i:0"><input class="sr" type="checkbox" value="A"><span class="letter" aria-hidden="true">A</span>
+        <span><span class="otext">poate fi invocată numai de cel al cărui interes este ocrotit prin dispoziția legală încălcată;</span>
+        <span class="ostatus"></span>
+        <button type="button" class="otoggle" aria-expanded="false"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Vezi explicația</span></button>
+        <span class="oexp"><b>Art. 1.248 alin. (1) C.civ.</b>: nulitatea relativă poate fi invocată numai de cel al cărui interes este ocrotit.</span></span></label>
+      <label class="opt" data-k="B" style="--i:1"><input class="sr" type="checkbox" value="B"><span class="letter" aria-hidden="true">B</span>
+        <span><span class="otext">poate fi invocată din oficiu de instanța judecătorească;</span>
+        <span class="ostatus"></span>
+        <button type="button" class="otoggle" aria-expanded="false"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Vezi explicația</span></button>
+        <span class="oexp"><b>Art. 1.248 alin. (2) C.civ.</b>: nulitatea relativă nu poate fi invocată din oficiu. Instanța e obligată să invoce din oficiu doar nulitatea absolută (art. 1.247 alin. (3)).</span></span></label>
+      <label class="opt" data-k="C" style="--i:2"><input class="sr" type="checkbox" value="C"><span class="letter" aria-hidden="true">C</span>
+        <span><span class="otext">poate fi acoperită prin confirmare, expresă sau tacită.</span>
+        <span class="ostatus"></span>
+        <button type="button" class="otoggle" aria-expanded="false"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Vezi explicația</span></button>
+        <span class="oexp"><b>Art. 1.248 alin. (3) C.civ.</b>: nulitatea relativă poate fi acoperită prin confirmare.</span></span></label>
+    </fieldset>
+
+    <div class="conf pre" role="radiogroup" aria-labelledby="conf-l">
+      <span class="conf-l" id="conf-l">Cât de sigură ești?</span>
+      <div class="chips">
+        <label><input class="sr" type="radio" name="conf" value="Sigur"><span>Sigur</span></label>
+        <label><input class="sr" type="radio" name="conf" value="Cred că"><span>Cred că</span></label>
+        <label><input class="sr" type="radio" name="conf" value="Ghicesc"><span>Ghicesc</span></label>
+      </div>
+    </div>
+    <div class="submitbar pre">
+      <button class="btn btn-primary btn-block" id="submit" type="button">Trimite răspunsul</button>
+      <span class="hint" id="hint">Poți bifa una, două sau trei variante.</span>
+    </div>
+
+    <div class="post">
+      <button class="btn btn-secondary btn-block artbtn" type="button" id="openArt"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>Vezi art. 1.248 C.civ.</button>
+      <div class="ai" id="ai" role="region" aria-label="Explicația greșelii">
+        <span class="label">Explicația greșelii</span>
+        <p>Ai tratat nulitatea relativă ca pe cea absolută. Doar nulitatea absolută se invocă din oficiu. Nulitatea relativă apără un interes privat: o invocă doar cel ocrotit, iar el o poate și confirma. De aceea B e greșită, iar C e corectă.</p>
+        <p class="foot">Explicație generată automat. Verific-o în textul articolului.</p>
+      </div>
+      <div class="ractions">
+        <button class="btn btn-primary" type="button" id="next">Grila următoare</button>
+        <div class="row">
+          <button class="btn btn-secondary" type="button" id="explain">Explică-mi greșeala</button>
+          <button class="btn btn-secondary" type="button" id="retry">Reîncearcă</button>
+        </div>
+        <button class="link" type="button" id="report">Raportează o eroare</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="art" id="art" aria-labelledby="art-t" tabindex="-1">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="art-top"><span class="label">Codul civil, Cartea a V-a</span>
+      <button class="icon-btn" type="button" id="closeArt" aria-label="Închide articolul"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="art-num" aria-hidden="true"><span class="art-art">Art.</span><span class="art-digits">1.248</span></div>
+    <h2 id="art-t"><span class="sr">Art. 1.248, </span>Nulitatea relativă</h2>
+    <ol class="alins">
+      <li data-al="1"><span class="al-n">(1)</span><span>Nulitatea relativă poate fi invocată numai de cel al cărui interes este ocrotit prin dispoziția legală încălcată.<span class="al-flag"></span></span></li>
+      <li data-al="2"><span class="al-n">(2)</span><span>Nulitatea relativă nu poate fi invocată din oficiu de instanța de judecată.<span class="al-flag"></span></span></li>
+      <li data-al="3"><span class="al-n">(3)</span><span>Nulitatea relativă poate fi acoperită prin confirmare, în condițiile legii.<span class="al-flag"></span></span></li>
+    </ol>
+    <p class="art-meta"><b>Text demonstrativ, de verificat.</b><br>În vigoare la 01.12.2026.</p>
+  </aside>
+  </div>
+</section>
+
+<!-- ============ PROGRES ============ -->
+<section class="screen" data-screen="progres" aria-labelledby="h-progres">
+  <h1 class="h1" id="h-progres">Progres</h1>
+
+  <div class="card">
+    <h2 class="h2">Estimarea pregătirii</h2>
+    <p class="small muted" style="margin:0">Estimare, nu predicție.</p>
+    <p class="big n">61–70<small>%</small></p>
+    <p style="margin:8px 0 0">Ești peste pragul de promovare de 60%.</p>
+    <svg class="chart" id="band" viewBox="0 0 640 240" role="img" aria-label="Intervalul estimat s-a strâns în 8 săptămâni de la plus sau minus 14 puncte la plus sau minus 4,5 puncte și e acum între 61 și 70%, peste pragul de 60%."></svg>
+    <p class="small muted" style="margin:8px 0 0">Banda e intervalul estimării. S-a strâns de la ±14 pp la ±4,5 pp în 8 săptămâni.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Codul civil, articol cu articol</h2>
+    <p class="small muted" style="margin:0">Fiecare pătrățel e un articol. Pătrățelul marcat e art. 1.248, unde ai greșit azi.</p>
+    <div class="mapwrap" id="map"></div>
+    <p class="readout" id="readout" aria-live="polite"></p>
+    <ul class="legend" id="legend"></ul>
+    <button class="btn btn-secondary btn-sm mapmore" type="button" id="mapmore" aria-expanded="false">Vezi harta completă</button>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Pe materii</h2>
+    <p class="small muted" style="margin:0">Atinge o materie ca să vezi instituțiile.</p>
+    <ul class="acc" id="subjProg"></ul>
+  </div>
+
+  <div class="card">
+    <span class="label">Calibrare</span>
+    <p class="calib">Când alegi „Sigur”, ai dreptate în 81% din cazuri.</p>
+    <a class="link" href="#sesiune" style="display:inline-block;padding-left:0">Reia cele 14 grile greșite cu „Sigur”</a>
+  </div>
+</section>
+
+<!-- ============ MATERII ============ -->
+<section class="screen" data-screen="materii" aria-labelledby="h-materii">
+  <h1 class="h1" id="h-materii">Materii</h1>
+  <p class="muted" style="margin:8px 0 0">Alege ce vrei să exersezi.</p>
+  <ul class="acc" id="subjList"></ul>
+</section>
+</main>
+
+<nav class="tabbar" aria-label="Principal">
+  <a href="#acasa" data-nav="acasa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg>Acasă</a>
+  <a href="#sesiune" data-nav="sesiune"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Exersează</a>
+  <a href="#progres" data-nav="progres"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="m5 15 4-4 3 3 6-7"/></svg>Progres</a>
+  <a href="#materii" data-nav="materii"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>Materii</a>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const lvl=p=>p<55?1:p<75?2:3;
+const CHEV='<svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+
+/* ---------- date ---------- */
+const SUBJ=[
+  {n:'Drept civil',p:72,i:[['Persoanele',84],['Actul juridic',71],['Nulitatea',48],['Prescripția',66],['Proprietatea',86],['Obligațiile',69],['Moștenirea',62]]},
+  {n:'Procedură civilă',p:64,i:[['Competența',72],['Probele',63],['Căile de atac',58],['Executarea silită',61]]},
+  {n:'Drept penal',p:77,i:[['Infracțiunea',81],['Pedepsele',76],['Pluralitatea de infracțiuni',72],['Infracțiuni contra persoanei',79]]},
+  {n:'Procedură penală',p:61,i:[['Urmărirea penală',66],['Probele',64],['Măsurile preventive',52],['Camera preliminară',58]]}
+];
+/* Codul civil: intervale APROXIMATIVE, plauzibile pentru machetă */
+const BOOKS=[
+  {num:'Tp',name:'Titlul preliminar',from:1,to:24,pct:80},
+  {num:'I',name:'Despre persoane',from:25,to:257,pct:84},
+  {num:'II',name:'Despre familie',from:258,to:534,pct:70},
+  {num:'III',name:'Despre bunuri',from:535,to:952,pct:86},
+  {num:'IV',name:'Despre moștenire și liberalități',from:953,to:1163,pct:62},
+  {num:'V',name:'Despre obligații',from:1164,to:2499,pct:69},
+  {num:'VI',name:'Despre prescripție',from:2500,to:2556,pct:66},
+  {num:'VII',name:'Drept internațional privat',from:2557,to:2664,pct:31}
+];
+const REGIONS=[
+  {name:'Titlul preliminar',from:1,to:24,p:80,u:.02},{name:'Persoanele',from:25,to:257,p:84,u:.04},
+  {name:'Familia',from:258,to:534,p:70,u:.14},{name:'Bunurile și proprietatea',from:535,to:952,p:86,u:.05},
+  {name:'Moștenirea și liberalitățile',from:953,to:1163,p:62,u:.16},{name:'Actul juridic',from:1164,to:1245,p:71,u:.03},
+  {name:'Nulitatea',from:1246,to:1265,p:48,g:47,u:0},{name:'Efectele contractului',from:1266,to:1348,p:68,u:.06},
+  {name:'Răspunderea civilă',from:1349,to:1395,p:66,u:.05},{name:'Regimul general al obligațiilor',from:1396,to:1649,p:72,u:.08},
+  {name:'Contractele speciale',from:1650,to:2499,p:64,u:.26},{name:'Prescripția extinctivă',from:2500,to:2556,p:66,u:.06},
+  {name:'Drept internațional privat',from:2557,to:2664,p:31,u:.58}
+];
+const TOTAL=2664, TODAY=1248, R=26, STATE=['Nestudiat','Slab','Mediu','Stăpânit'];
+function hash(x,y){let h=Math.imul(x,374761393)+Math.imul(y,668265263)+1013904223|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296*2-1;}
+function vn(x,y){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);return (hash(ix,iy)*(1-sx)+hash(ix+1,iy)*sx)*(1-sy)+(hash(ix,iy+1)*(1-sx)+hash(ix+1,iy+1)*sx)*sy;}
+const state=new Uint8Array(TOTAL+1), regionOf=new Uint8Array(TOTAL+1);
+const bookOf=a=>BOOKS.findIndex(b=>a>=b.from&&a<=b.to);
+REGIONS.forEach((r,ri)=>{
+  const t0=(r.g||r.p)/100;
+  for(let a=r.from;a<=r.to;a++){
+    regionOf[a]=ri;
+    const bi=bookOf(a), i=a-BOOKS[bi].from, col=Math.floor(i/R)+bi*40, row=i%R, t=(a-r.from)/(r.to-r.from+1);
+    if(r.u>0&&t>1-r.u+.04*vn(col*.7,row*.3)){state[a]=0;continue;}
+    const v=t0+.27*vn(col/3.6+ri*7.3,row/5.5)+.05*vn(col/2+40,row/2.5+40);
+    state[a]=v<.52?1:v<.74?2:3;
+  }
+});
+state[TODAY]=1;
+
+/* ---------- toast ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600);}
+
+/* ---------- grila ---------- */
+const quiz=$('#quiz'), CORRECT=['A','C'], AL={A:1,B:2,C:3};
+const inputs=$$('.opt input'), radios=$$('input[name=conf]');
+const S={sel:['A','B'],conf:'Cred că',animate:false};
+function syncAnswering(){
+  quiz.classList.remove('anim');
+  inputs.forEach(i=>{i.disabled=false;i.checked=S.sel.includes(i.value);});
+  radios.forEach(r=>r.checked=r.value===S.conf);
+  $('#ai').classList.remove('on');
+  validate();
+}
+function validate(){
+  S.sel=inputs.filter(i=>i.checked).map(i=>i.value);
+  const r=radios.find(r=>r.checked); S.conf=r?r.value:null;
+  const ok=S.sel.length&&S.conf;
+  $('#submit').disabled=!ok;
+  $('#hint').textContent=!S.sel.length?'Bifează cel puțin o variantă.':!S.conf?'Alege cât de sigură ești.':'Poți bifa una, două sau trei variante.';
+}
+inputs.concat(radios).forEach(i=>i.addEventListener('change',validate));
+function reveal(){
+  const sel=S.sel.length?S.sel:['A','B'], cf=S.conf||'Cred că';
+  const ok=sel.length===2&&CORRECT.every(k=>sel.includes(k));
+  let firstWrong=null;
+  $$('.opt').forEach(o=>{
+    const k=o.dataset.k, c=CORRECT.includes(k), p=sel.includes(k);
+    const cls=p&&c?'r-ok':p?'r-ko':c?'r-miss':'r-none';
+    o.classList.remove('r-ok','r-ko','r-miss','r-none');o.classList.add(cls);
+    o.querySelector('.ostatus').textContent={'r-ok':'Corectă, ai bifat-o.','r-ko':'Greșită, dar ai bifat-o.','r-miss':'Corectă, dar n-ai bifat-o.','r-none':'Greșită, bine că n-ai bifat-o.'}[cls];
+    if(cls==='r-ko'&&!firstWrong) firstWrong=k;
+    const li=$(`.alins li[data-al="${AL[k]}"]`);
+    li.classList.toggle('err',cls==='r-ko'||cls==='r-miss');
+    li.querySelector('.al-flag').textContent=cls==='r-ko'?`Aici ai greșit, la varianta ${k}.`:cls==='r-miss'?`Aici ai ratat varianta ${k}.`:'';
+  });
+  if(!firstWrong) firstWrong=($$('.opt').find(o=>o.classList.contains('r-miss'))||{dataset:{}}).dataset.k||null;
+  $$('.opt').forEach(o=>setExp(o,o.dataset.k===firstWrong));
+  inputs.forEach(i=>i.disabled=true);
+  const ns=!ok?1:cf==='Sigur'?3:2;
+  const and=a=>a.length>1?a.slice(0,-1).join(', ')+' și '+a[a.length-1]:a[0];
+  $('#verdict').classList.toggle('ok',ok);
+  $('#vword').textContent=ok?'Corect':'Greșit';
+  $('#vsum').textContent=`Ai bifat ${and(sel)}. Corecte sunt A și C.`;
+  $('#vnote').textContent=`Ai ales „${cf}”. ${ns===1?'Reluăm art. 1.248 mâine.':ns===2?'Reluăm art. 1.248 peste 4 zile.':'Reluăm art. 1.248 peste 12 zile.'}`;
+  $('#explain').textContent=ok?'Explică-mi grila':'Explică-mi greșeala';
+  $('.ai .label').textContent=ok?'Explicația grilei':'Explicația greșelii';
+  quiz.classList.toggle('anim',S.animate); S.animate=false;
+}
+function setExp(o,open){
+  const b=o.querySelector('.otoggle'), e=o.querySelector('.oexp');
+  b.setAttribute('aria-expanded',open);e.classList.toggle('open',open);
+  b.querySelector('span').textContent=open?'Ascunde explicația':'Vezi explicația';
+}
+$$('.otoggle').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const o=b.closest('.opt');setExp(o,b.getAttribute('aria-expanded')!=='true');}));
+$('#submit').addEventListener('click',()=>{if($('#submit').disabled)return;S.animate=true;location.hash='#rezultat';});
+$('#retry').addEventListener('click',()=>{S.sel=[];S.conf=null;location.hash='#sesiune';});
+$('#next').addEventListener('click',()=>{S.sel=[];S.conf=null;location.hash='#sesiune';toast('Grila următoare e în lucru în machetă. Am reluat grila 14.');});
+$('#explain').addEventListener('click',()=>{const a=$('#ai');a.classList.toggle('on');if(a.classList.contains('on'))a.scrollIntoView({block:'nearest',behavior:'smooth'});});
+$('#report').addEventListener('click',()=>toast('Mulțumim. Am trimis semnalarea către echipă.'));
+
+/* panoul articolului */
+const art=$('#art'), scrim=$('#scrim');
+function openArt(){art.classList.add('open');scrim.classList.add('on');art.setAttribute('role','dialog');art.setAttribute('aria-modal','true');setTimeout(()=>$('#closeArt').focus(),50);}
+function closeArt(){if(!art.classList.contains('open'))return;art.classList.remove('open');scrim.classList.remove('on');art.removeAttribute('aria-modal');$('#openArt').focus({preventScroll:true});}
+$('#openArt').addEventListener('click',openArt);$('#closeArt').addEventListener('click',closeArt);scrim.addEventListener('click',closeArt);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArt();});
+
+/* ---------- Progres: banda ---------- */
+function renderBand(){
+  const el=$('#band'); const W=Math.round(el.parentElement.clientWidth-(el.parentElement.clientWidth>=600?56:40)); if(W<100) return;
+  const H=W<500?200:240; el.setAttribute('viewBox',`0 0 ${W} ${H}`); el.setAttribute('width',W); el.setAttribute('height',H);
+  const L=40,Rr=W-8,T=16,B=H-40,y=v=>B-(v-40)/40*(B-T),x=w=>L+(Rr-L)*w/8;
+  let up='',lo='';
+  for(let w=0;w<=8;w++){const c=57+8.5*w/8,h=14-9.5*w/8;up+=`${w?'L':'M'}${x(w)},${y(c+h)} `;lo=`L${x(w)},${y(c-h)} `+lo;}
+  let s='';
+  [40,60,80].forEach(v=>{s+=`<line x1="${L}" x2="${Rr}" y1="${y(v)}" y2="${y(v)}" stroke="${v===60?'#14211E':'#E1E7E4'}" stroke-width="${v===60?1.5:1}" ${v===60?'stroke-dasharray="4 4"':''}/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;});
+  s=`<path d="${up}${lo.replace(/^L/,'L')}Z" fill="#0A4B40" opacity=".16"/>`+s;
+  s+=`<path d="M${x(0)},${y(57)} L${x(8)},${y(65.5)}" stroke="#0A4B40" stroke-width="2" fill="none"/>`;
+  s+=`<rect x="${x(8)-5}" y="${y(70)}" width="10" height="${y(61)-y(70)}" fill="#0A4B40"/>`;
+  s+=`<text x="${Rr-12}" y="${y(70)-10}" text-anchor="end" class="b">61–70%</text>`;
+  s+=`<text x="${L}" y="${H-12}">acum 8 săptămâni</text><text x="${Rr}" y="${H-12}" text-anchor="end">azi</text>`;
+  s+=`<text x="${(L+Rr)/2}" y="${y(60)+18}" text-anchor="middle" class="b">prag 60%</text>`;
+  el.innerHTML=s;
+}
+
+/* ---------- Progres: harta ---------- */
+let mapFull=false;
+const mapEl=$('#map'), ro=$('#readout');
+const NUL=6;
+function roText(ri){const r=REGIONS[ri];return `<b>${r.name}</b>: ${r.p}% stăpânit, art. ${fmt(r.from)}–${fmt(r.to)}.${ri===NUL?' Aici e art. 1.248.':''}`;}
+function renderMap(){
+  const W=mapEl.clientWidth; if(!W) return;
+  const wide=W>=600; let pos=new Float32Array((TOTAL+1)*2), cs, H, labels='';
+  if(wide){
+    const cols=BOOKS.map(b=>Math.ceil((b.to-b.from+1)/R)), tc=cols.reduce((a,b)=>a+b,0);
+    const P=Math.min(10,Math.floor((W-10*6-3)/tc)); cs=P-1;
+    const G=(W-tc*P-3)/6, top=40; let x=0;
+    BOOKS.forEach((b,bi)=>{
+      for(let a=b.from;a<=b.to;a++){const i=a-b.from;pos[a*2]=x+Math.floor(i/R)*P;pos[a*2+1]=top+(i%R)*P;}
+      const bw=cols[bi]*P;
+      if(bi) labels+=`<span class="bk${bw<60?' st':''}" style="left:${x}px;top:0"><b>${b.num}</b>${b.pct}%</span>`;
+      x+=bw+(bi?G:3);
+    });
+    H=top+R*P;
+  } else if(!mapFull){
+    const P=4; cs=3; const C=Math.floor(W/P); let y=0;
+    BOOKS.forEach(b=>{for(let a=b.from;a<=b.to;a++){const i=a-b.from;pos[a*2]=(i%C)*P;pos[a*2+1]=y+Math.floor(i/C)*P;}y+=Math.ceil((b.to-b.from+1)/C)*P+6;});
+    H=y-6;
+  } else {
+    const P=7; cs=5.5; const C=Math.floor(W/P); let y=0;
+    BOOKS.forEach(b=>{labels+=`<span class="bk" style="left:0;top:${y}px"><b>${b.num}</b>${b.pct}%, ${b.name}</span>`;
+      for(let a=b.from;a<=b.to;a++){const i=a-b.from;pos[a*2]=(i%C)*P;pos[a*2+1]=y+24+Math.floor(i/C)*P;}y+=24+Math.ceil((b.to-b.from+1)/C)*P+12;});
+    H=y-12;
+  }
+  let s='';
+  for(let a=1;a<=TOTAL;a++) s+=`<rect class="c s${state[a]}" data-a="${a}" x="${pos[a*2]}" y="${pos[a*2+1]}" width="${cs}" height="${cs}"/>`;
+  const tx=pos[TODAY*2],ty=pos[TODAY*2+1];
+  s+=`<rect class="ring" x="${tx-2}" y="${ty-2}" width="${cs+4}" height="${cs+4}"/>`;
+  mapEl.style.height=H+'px';
+  mapEl.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Harta Codului civil, ${fmt(TOTAL)} de articole colorate după stăpânire">${s}</svg>${labels}`;
+  $('#mapmore').hidden=wide;
+  ro.innerHTML=roText(NUL);
+}
+function onMap(e){const r=e.target.closest('rect.c');if(r)ro.innerHTML=roText(regionOf[+r.dataset.a]);}
+mapEl.addEventListener('pointermove',onMap);mapEl.addEventListener('pointerdown',onMap);
+mapEl.addEventListener('pointerleave',()=>ro.innerHTML=roText(NUL));
+$('#mapmore').addEventListener('click',e=>{mapFull=!mapFull;e.currentTarget.textContent=mapFull?'Arată harta compactă':'Vezi harta completă';e.currentTarget.setAttribute('aria-expanded',mapFull);renderMap();});
+const cnt=[0,0,0,0];for(let a=1;a<=TOTAL;a++)cnt[state[a]]++;
+$('#legend').innerHTML=[3,2,1,0].map(i=>`<li><i class="sw s${i}"></i>${STATE[i]} ${fmt(cnt[i])}</li>`).join('');
+
+/* ---------- liste pe materii ---------- */
+function accordion(el,withPractice,openFirst){
+  el.innerHTML=SUBJ.map((s,si)=>`<li>
+    <button class="acc-h" type="button" aria-expanded="${openFirst&&si===0}" aria-controls="${el.id}-${si}">
+      <span class="acc-name">${s.n}</span><span class="acc-pct ${lvl(s.p)===1?'w':''}">${s.p}%</span>${CHEV}
+      ${withPractice?'':`<span class="thin" aria-hidden="true"><i class="s${lvl(s.p)}" style="width:${s.p}%"></i></span>`}
+    </button>
+    <div class="acc-b${openFirst&&si===0?' open':''}" id="${el.id}-${si}">
+      <ul class="inst${withPractice?' act':''}">${s.i.map(([n,p])=>`<li><i class="cell s${lvl(p)}" style="width:10px;height:10px;flex:none" aria-hidden="true"></i><span class="nm">${n}</span><span class="pc ${lvl(p)===1?'w':''}">${p}%</span>${withPractice?`<a class="btn btn-tint btn-sm" href="#sesiune" aria-label="Exersează ${n}">Exersează</a>`:''}</li>`).join('')}</ul>
+    </div></li>`).join('');
+  el.querySelectorAll('.acc-h').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$('#'+b.getAttribute('aria-controls')).classList.toggle('open',o);}));
+}
+accordion($('#subjProg'),false,false);
+accordion($('#subjList'),true,true);
+
+/* ---------- rutare ---------- */
+const ROUTES=['acasa','sesiune','rezultat','progres','materii'];
+function route(){
+  let r=location.hash.slice(1); if(!ROUTES.includes(r)) r='acasa';
+  document.body.dataset.route=r;
+  const scr=r==='rezultat'?'sesiune':r;
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.screen===scr));
+  document.body.classList.toggle('focus',scr==='sesiune');
+  $$('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===scr));
+  $$('[data-nav]').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page');});
+  art.classList.remove('open');scrim.classList.remove('on');
+  if(r==='sesiune'){quiz.dataset.state='answering';syncAnswering();}
+  if(r==='rezultat'){quiz.dataset.state='revealed';reveal();}
+  if(r==='progres'){renderMap();renderBand();}
+  window.scrollTo(0,0);
+}
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(document.body.dataset.route==='progres'){renderMap();renderBand();}},120);});
+window.addEventListener('hashchange',route);
+route();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{if(document.body.dataset.route==='progres'){renderMap();renderBand();}});
+})();
+</script>
+</body>
+</html>
