@@ -71,8 +71,6 @@ h1,h2,h3{margin:0;font-stretch:94%;font-weight:620;letter-spacing:-.015em}
 main{padding:24px 16px calc(var(--tab-h) + 48px)}
 .screen{display:none;max-width:720px;margin:0 auto}
 .screen.on{display:block}
-body.focus .tabbar,body.focus .topnav{display:none}
-body.focus main{padding-top:0;padding-bottom:48px}
 
 /* ---------- Acasă ---------- */
 .greet .label{display:block;margin-bottom:8px}
@@ -113,21 +111,62 @@ a.fact:hover{background:var(--tint)}
 .rec .t1{display:block;font-weight:600;font-size:16px;line-height:24px}
 .rec .t2{display:block;font-size:14px;line-height:20px;color:var(--ink-2)}
 
-/* ---------- Sesiune / Rezultat ---------- */
-.shead{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);margin:0 -16px;padding:8px 16px 0}
-.shead-row{display:flex;align-items:center;gap:8px;min-height:48px}
+/* ---------- Exersează: ecranul de start ---------- */
+.start-card{margin-top:24px;background:var(--cod);color:#fff;border-radius:16px;padding:24px}
+.start-card .label{color:rgba(255,255,255,.75)}
+.start-card h2{font-size:24px;line-height:32px;margin-top:8px;letter-spacing:-.02em}
+.start-card p{margin:8px 0 0;color:rgba(255,255,255,.85)}
+.scells{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:3px}
+.scells i{aspect-ratio:1;background:var(--empty);border-radius:1px}
+.scells i.ok{background:var(--cod)} .scells i.ko{background:var(--weak)} .scells i.skip{background:var(--line-2)} .scells i.done{background:var(--ink-2)}
+.scells i.now{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.start-card .scells{margin-top:20px}
+.start-card .scells i{background:rgba(255,255,255,.18)}
+.start-card .scells i.ok{background:#fff} .start-card .scells i.ko{background:var(--weak)}
+.start-card .scells i.now{background:transparent;box-shadow:inset 0 0 0 1.5px #fff}
+.start-card .cap{display:block;margin-top:12px;font-size:14px;line-height:20px;color:rgba(255,255,255,.85)}
+.choice-group{margin:32px 0 0;border:0;padding:0;min-width:0}
+.choice-group legend{font-weight:600;font-size:17px;line-height:24px;padding:0;margin-bottom:12px}
+.choices{display:grid;gap:8px}
+.choice{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;padding:16px;min-height:64px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .12s ease,background-color .12s ease}
+.choice:hover{border-color:var(--line-2)}
+.choice:has(input:checked){border-color:var(--cod);background:#F6FAF8}
+.choice:has(input:focus-visible){box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cod)}
+.radio{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2);margin-top:2px}
+.choice:has(input:checked) .radio{border-color:var(--cod)}
+.choice:has(input:checked) .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--cod)}
+.choice b{display:block;font-weight:600;font-size:16px;line-height:24px}
+.choice .d{display:block;font-size:14px;line-height:20px;color:var(--ink-2)}
+.quiet{margin:12px 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
+.start-go{margin-top:32px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.resume{margin-top:24px;padding:16px;border-radius:14px;background:var(--tint);font-size:15px;line-height:22px}
+.resume b{font-weight:600}
+
+/* ---------- ecranul grilei ---------- */
+.screen[data-screen=grila]{max-width:1120px}
+.qhead{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);margin:-24px -16px 0;padding:8px 16px 12px}
+.qhead-row{display:flex;align-items:center;gap:8px;min-height:48px}
 .exit{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 6px;border-radius:10px;border:0;background:transparent;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
 .exit:hover{background:var(--tint)}
-.scount{margin-left:auto;font-size:14px;line-height:20px;color:var(--ink-2)}
-.scount b{color:var(--ink);font-weight:600}
-.sbar{height:3px;background:var(--line);border-radius:2px;margin:8px 0 0;overflow:hidden}
-.sbar i{display:block;height:100%;width:calc(13/38*100%);background:var(--cod);transition:width .3s var(--ease)}
-[data-state=revealed] .sbar i{width:calc(14/38*100%)}
+.qcount{font-size:14px;line-height:20px;color:var(--ink-2)}
+.qcount b{color:var(--ink);font-weight:600}
+.qhead-row .sp{flex:1}
+.tchip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:16px;background:var(--tint);font-size:14px;font-weight:600;color:var(--ink)}
+.tchip.warn{background:var(--warn-bg);color:var(--weak-ink)}
+.tchip.paused{color:var(--ink-2)}
+.qw{display:none}
+.panel-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line-2);background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.panel-btn:active{background:var(--tint)}
+.sbar{height:3px;background:var(--line);border-radius:2px;margin:4px 0 0;overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--cod);transition:width .3s var(--ease)}
+.tline{height:2px;background:transparent;border-radius:1px;margin:6px 0 0;overflow:hidden}
+.tline i{display:block;height:100%;background:var(--ink-3);transition:width 1s linear}
+.tline.warn i{background:var(--weak)}
 .crumb{margin:24px 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
 .crumb .src{display:block;font-size:13px;line-height:16px;color:var(--ink-3);margin-top:2px}
 .qtext{margin:8px 0 24px;font-size:26px;line-height:34px;font-weight:620;font-stretch:94%;letter-spacing:-.02em}
 
-.opts{border:0;margin:0;padding:0;display:grid;gap:12px}
+.opts{border:0;margin:0;padding:0;display:grid;gap:12px;min-width:0}
 .opt{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:16px;padding:16px;min-height:72px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;transition:border-color .12s ease,background-color .12s ease}
 .opt:hover{border-color:var(--line-2)}
 .opt:active{background:var(--tint)}
@@ -146,14 +185,16 @@ a.fact:hover{background:var(--tint)}
 .chips label:hover span{border-color:var(--ink-3)}
 .chips input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
 .chips input:focus-visible + span{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cod)}
-.submitbar{position:sticky;bottom:0;margin:32px -16px 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 24%)}
+.submitbar{position:sticky;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));margin:32px -16px 0;padding:16px;background:linear-gradient(rgba(255,255,255,0),#fff 24%)}
 .submitbar .hint{display:block;text-align:center;margin-top:8px;font-size:13px;line-height:16px;color:var(--ink-2)}
+.kbd{display:none}
 
 /* rezultat */
 .verdict{display:none;margin:16px 0 24px}
 .vmark{display:flex;align-items:center;gap:12px}
 .vcell{width:16px;height:16px;background:var(--weak)}
 .verdict.ok .vcell{background:var(--cod)}
+.verdict.skip .vcell{background:var(--line-2)}
 .vword{font-stretch:62%;font-weight:850;font-size:56px;line-height:56px;letter-spacing:-.025em}
 .vsum{margin:8px 0 0;font-size:17px;line-height:26px}
 .vnote{margin:4px 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
@@ -185,7 +226,64 @@ a.fact:hover{background:var(--tint)}
 .ractions{margin-top:24px;display:grid;gap:8px}
 .ractions .row{display:flex;gap:8px}
 .ractions .row .btn{flex:1 1 auto;white-space:nowrap;padding:0 16px}
-.ractions .link{justify-self:center}
+
+/* panoul sesiunii: foaie pe mobil, coloană lipicioasă pe desktop */
+.spanel{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;
+  padding:8px 24px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .26s var(--ease)}
+.spanel.open{transform:none;visibility:visible}
+.sp-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sp-head h2{font-size:17px;line-height:24px}
+.modetag{display:inline-block;margin-left:8px;font-size:12px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--tint);color:var(--cod);vertical-align:2px}
+.spanel .scells{margin-top:16px}
+.sp-cap{margin:8px 0 0;font-size:13px;line-height:16px;color:var(--ink-2)}
+.sp-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.sp-stats div{padding:12px;border-radius:12px;background:var(--tint)}
+.sp-stats .n{display:block;font-size:32px;line-height:32px}
+.sp-stats .lab{display:block;margin-top:4px;font-size:13px;line-height:16px;color:var(--ink-2)}
+.sp-stats .ok .n{color:var(--cod)} .sp-stats .ko .n{color:var(--weak-ink)}
+.sp-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.sp-timer .lab{display:block;font-size:13px;line-height:16px;color:var(--ink-2)}
+.sp-timer .n{display:block;font-size:40px;line-height:40px;margin-top:4px}
+.sp-timer.warn .n{color:var(--weak-ink)}
+.sp-actions{display:grid;gap:4px;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.mark[aria-pressed=true]{background:var(--tint);border-color:var(--cod);color:var(--cod)}
+.mark[aria-pressed=true] svg{fill:currentColor}
+.sp-actions .link{justify-self:start;padding-left:0}
+
+/* confirmare */
+.confirm{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-radius:20px 20px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .22s var(--ease)}
+.confirm.open{transform:none;visibility:visible}
+.confirm h2{font-size:20px;line-height:28px}
+.confirm p{margin:8px 0 0;color:var(--ink-2)}
+.confirm .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+
+/* rezumat */
+.gsub{margin:8px 0 0;color:var(--ink-2)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:24px}
+.tally div{padding:16px;border-radius:14px;background:var(--tint)}
+.tally .n{display:block;font-size:40px;line-height:40px}
+.tally .lab{display:block;margin-top:4px;font-size:14px;line-height:20px;color:var(--ink-2)}
+.tally .ok .n{color:var(--cod)} .tally .ko .n{color:var(--weak-ink)}
+.gcells{margin-top:24px}
+.gcells .cap{display:block;margin-top:8px;font-size:13px;line-height:16px;color:var(--ink-2)}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.list > li + li{border-top:1px solid var(--line)}
+.lrow{display:flex;align-items:center;gap:16px;min-height:64px;padding:12px 0;text-decoration:none;width:100%;border:0;background:none;text-align:left;cursor:pointer}
+.lrow .cell{width:12px;height:12px;flex:none}
+.cell.skip{background:var(--line-2)}
+.lrow .tx{flex:1;min-width:0}
+.lrow .t1{display:block;font-weight:600;font-size:16px;line-height:24px}
+.lrow .t2{display:block;font-size:14px;line-height:20px;color:var(--ink-2)}
+.lrow svg{color:var(--ink-3);transition:transform .15s ease}
+.lrow[aria-expanded=true] svg{transform:rotate(90deg)}
+a.lrow:hover .t1,button.lrow:hover .t1{text-decoration:underline;text-underline-offset:3px}
+.lbody{display:none;padding:0 0 16px 28px;font-size:15px;line-height:22px}
+.lbody.open{display:block}
+.lbody p{margin:0 0 8px}
+.lbody b{font-weight:600}
+.tomorrow{display:flex;align-items:center;gap:12px;margin-top:32px;padding:16px;border-radius:14px;border:1px solid var(--line)}
+.tomorrow .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--tint);color:var(--cod);flex:none}
+.gata-go{margin-top:32px}
 
 /* reveal: calm, scurt */
 @keyframes tileIn{from{transform:scale(.7);opacity:0}}
@@ -267,7 +365,6 @@ a.fact:hover{background:var(--tint)}
 .toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 16px);z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;
   background:var(--ink);color:#fff;font-size:14px;line-height:20px;padding:12px 16px;border-radius:10px;transition:opacity .18s ease,transform .18s ease;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-body.focus .toast{bottom:24px}
 
 /* ---------- desktop ---------- */
 @media (min-width:861px){
@@ -285,29 +382,40 @@ body.focus .toast{bottom:24px}
   .today{padding:32px}
   .today h2{font-size:28px;line-height:36px}
   .today .btn{width:auto;padding:0 28px}
-  .shead{margin:0;padding:16px 0 0}
+  .qhead{margin:0;padding:16px 0 12px;top:64px}
+  .qw{display:inline}
+  .gata-go .btn{width:auto}
   .qtext{font-size:30px;line-height:38px}
   .submitbar{position:static;margin:32px 0 0;padding:0;background:none;display:flex;align-items:center;gap:16px}
   .submitbar .btn{width:auto;padding:0 28px}
   .submitbar .hint{margin:0;text-align:left}
+  .kbd{display:block;margin:24px 0 0;font-size:13px;line-height:20px;color:var(--ink-3)}
+  .kbd kbd{font-family:inherit;font-size:12px;padding:1px 6px;border:1px solid var(--line-2);border-radius:4px;color:var(--ink-2)}
   .ractions{grid-template-columns:auto auto 1fr;align-items:center}
   .ractions .row{display:contents}
   .ractions .btn-primary{order:3;justify-self:end;padding:0 28px}
-  .ractions .link{grid-column:1 / -1;justify-self:start;order:4}
   .art{left:auto;top:0;bottom:0;width:440px;max-height:none;border-radius:0;padding:24px 32px 32px;transform:translateX(105%);box-shadow:-16px 0 48px rgba(20,33,30,.12)}
   .grab{display:none}
   .screen[data-screen=progres],.screen[data-screen=materii]{max-width:880px}
   .card{padding:28px}
   .toast{bottom:32px}
+  .choices.two{grid-template-columns:1fr 1fr}
+  .choices.three{grid-template-columns:repeat(3,1fr)}
+  .start-go{flex-direction:row;align-items:center}
+  .start-go .btn-primary{padding:0 32px}
+  .confirm{left:50%;right:auto;top:50%;bottom:auto;width:420px;border-radius:16px;transform:translate(-50%,-46%);opacity:0;transition:transform .2s var(--ease),opacity .2s ease}
+  .confirm.open{transform:translate(-50%,-50%);opacity:1}
 }
-@media (min-width:1280px){
-  body[data-route=rezultat] .screen[data-screen=sesiune]{max-width:1184px}
-  body[data-route=rezultat] .qlayout{display:grid;grid-template-columns:minmax(0,720px) 416px;gap:48px;align-items:start}
-  body[data-route=rezultat] .art{position:sticky;top:24px;transform:none;visibility:visible;width:auto;border-radius:16px;background:var(--tint);box-shadow:none;z-index:auto;padding:28px 32px 32px;margin-top:88px}
-  body[data-route=rezultat] .art .icon-btn,body[data-route=rezultat] .artbtn,body[data-route=rezultat] .scrim{display:none}
+@media (min-width:1024px){
+  .glayout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:start}
+  .panel-btn,.tchip{display:none!important}
+  .spanel{position:sticky;top:96px;left:auto;right:auto;bottom:auto;z-index:auto;transform:none;visibility:visible;max-height:none;overflow:visible;
+    border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:24px;transition:none}
+  .spanel .grab,.spanel .sp-close{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .anim *{animation:none!important}
+  .tline{display:none!important}
   *{transition:none!important}
 }
 </style>
@@ -372,91 +480,150 @@ body.focus .toast{bottom:24px}
   </div>
 </section>
 
-<!-- ============ SESIUNE + REZULTAT ============ -->
-<section class="screen" data-screen="sesiune">
-  <div class="shead">
-    <div class="shead-row">
-      <a class="exit" href="#acasa"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Ieși</a>
-      <span class="scount">Grila <b>14</b> din 38</span>
-    </div>
-    <div class="sbar" role="progressbar" aria-valuemin="0" aria-valuemax="38" aria-valuenow="14" aria-label="Progresul sesiunii"><i></i></div>
+<!-- ============ EXERSEAZĂ: START ============ -->
+<section class="screen" data-screen="sesiune" aria-labelledby="h-start">
+  <h1 class="h1" id="h-start">Exersează</h1>
+
+  <div class="start-card">
+    <span class="label">Sesiunea de azi</span>
+    <h2>38 de grile, cam 25 de minute</h2>
+    <p>Apoi urmează 18 grile noi din Procedură civilă.</p>
+    <div class="scells" id="startCells" aria-hidden="true"></div>
+    <span class="cap" id="startCap">Ai rezolvat deja 13. Continui cu grila 14.</span>
   </div>
 
-  <div class="qlayout">
-  <div id="quiz" data-state="answering">
-    <p class="crumb">Drept civil › Actul juridic civil › Nulitatea<span class="src">Sursa: Admitere INM 2023</span></p>
-    <h1 class="qtext">Nulitatea relativă a contractului:</h1>
+  <div class="resume" id="resume" hidden></div>
 
-    <div class="verdict" id="verdict" role="status">
-      <div class="vmark"><i class="vcell" aria-hidden="true"></i><span class="vword" id="vword">Greșit</span></div>
-      <p class="vsum" id="vsum"></p>
-      <p class="vnote" id="vnote"></p>
+  <fieldset class="choice-group">
+    <legend>Mod</legend>
+    <div class="choices two">
+      <label class="choice"><input class="sr" type="radio" name="mode" value="invatare"><span class="radio" aria-hidden="true"></span>
+        <span><b>Învățare</b><span class="d">Vezi explicația după fiecare grilă.</span></span></label>
+      <label class="choice"><input class="sr" type="radio" name="mode" value="examen"><span class="radio" aria-hidden="true"></span>
+        <span><b>Examen</b><span class="d">Afli rezultatul la final.</span></span></label>
     </div>
+  </fieldset>
 
-    <fieldset class="opts">
-      <legend class="sr">Bifează variantele corecte</legend>
-      <label class="opt" data-k="A" style="--i:0"><input class="sr" type="checkbox" value="A"><span class="letter" aria-hidden="true">A</span>
-        <span><span class="otext">poate fi invocată numai de cel al cărui interes este ocrotit prin dispoziția legală încălcată;</span>
-        <span class="ostatus"></span>
-        <button type="button" class="otoggle" aria-expanded="false"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Vezi explicația</span></button>
-        <span class="oexp"><b>Art. 1.248 alin. (1) C.civ.</b>: nulitatea relativă poate fi invocată numai de cel al cărui interes este ocrotit.</span></span></label>
-      <label class="opt" data-k="B" style="--i:1"><input class="sr" type="checkbox" value="B"><span class="letter" aria-hidden="true">B</span>
-        <span><span class="otext">poate fi invocată din oficiu de instanța judecătorească;</span>
-        <span class="ostatus"></span>
-        <button type="button" class="otoggle" aria-expanded="false"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Vezi explicația</span></button>
-        <span class="oexp"><b>Art. 1.248 alin. (2) C.civ.</b>: nulitatea relativă nu poate fi invocată din oficiu. Instanța e obligată să invoce din oficiu doar nulitatea absolută (art. 1.247 alin. (3)).</span></span></label>
-      <label class="opt" data-k="C" style="--i:2"><input class="sr" type="checkbox" value="C"><span class="letter" aria-hidden="true">C</span>
-        <span><span class="otext">poate fi acoperită prin confirmare, expresă sau tacită.</span>
-        <span class="ostatus"></span>
-        <button type="button" class="otoggle" aria-expanded="false"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Vezi explicația</span></button>
-        <span class="oexp"><b>Art. 1.248 alin. (3) C.civ.</b>: nulitatea relativă poate fi acoperită prin confirmare.</span></span></label>
-    </fieldset>
+  <fieldset class="choice-group">
+    <legend>Timp</legend>
+    <div class="choices three">
+      <label class="choice"><input class="sr" type="radio" name="timer" value="none"><span class="radio" aria-hidden="true"></span>
+        <span><b>Fără timp</b><span class="d">Lucrezi în ritmul tău.</span></span></label>
+      <label class="choice"><input class="sr" type="radio" name="timer" value="cron"><span class="radio" aria-hidden="true"></span>
+        <span><b>Cronometru</b><span class="d">Vezi cât îți ia.</span></span></label>
+      <label class="choice"><input class="sr" type="radio" name="timer" value="limit"><span class="radio" aria-hidden="true"></span>
+        <span><b>Limită de timp</b><span class="d">1 minut pe grilă, ca la examen.</span></span></label>
+    </div>
+    <p class="quiet">Pentru învățat, recomandăm fără presiune de timp.</p>
+  </fieldset>
 
-    <div class="conf pre" role="radiogroup" aria-labelledby="conf-l">
-      <span class="conf-l" id="conf-l">Cât de sigură ești?</span>
-      <div class="chips">
-        <label><input class="sr" type="radio" name="conf" value="Sigur"><span>Sigur</span></label>
-        <label><input class="sr" type="radio" name="conf" value="Cred că"><span>Cred că</span></label>
-        <label><input class="sr" type="radio" name="conf" value="Ghicesc"><span>Ghicesc</span></label>
+  <div class="start-go">
+    <button class="btn btn-primary btn-block" type="button" id="startBtn">Începe</button>
+    <button class="link" type="button" id="restartBtn" hidden>Începe de la capăt</button>
+  </div>
+</section>
+
+<!-- ============ GRILA + REZULTAT ============ -->
+<section class="screen" data-screen="grila">
+  <div class="glayout">
+  <div class="gmain">
+    <div class="qhead">
+      <div class="qhead-row">
+        <button class="exit" type="button" data-leave="#acasa"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Ieși</button>
+        <span class="qcount"><span class="qw">Grila </span><b id="qn">14</b> din 38</span>
+        <span class="sp"></span>
+        <span class="tchip" id="tchip" hidden><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2 2M10 3h4"/></svg><span id="tchipv">00:00</span></span>
+        <button class="panel-btn" type="button" id="openPanel" aria-controls="spanel" aria-expanded="false"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>Sesiunea</button>
       </div>
-    </div>
-    <div class="submitbar pre">
-      <button class="btn btn-primary btn-block" id="submit" type="button">Trimite răspunsul</button>
-      <span class="hint" id="hint">Poți bifa una, două sau trei variante.</span>
+      <div class="sbar" role="progressbar" aria-valuemin="0" aria-valuemax="38" id="sbarWrap" aria-label="Progresul sesiunii"><i id="sbar"></i></div>
+      <div class="tline" id="tline" hidden aria-hidden="true"><i id="tlinei"></i></div>
     </div>
 
-    <div class="post">
-      <button class="btn btn-secondary btn-block artbtn" type="button" id="openArt"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>Vezi art. 1.248 C.civ.</button>
-      <div class="ai" id="ai" role="region" aria-label="Explicația greșelii">
-        <span class="label">Explicația greșelii</span>
-        <p>Ai tratat nulitatea relativă ca pe cea absolută. Doar nulitatea absolută se invocă din oficiu. Nulitatea relativă apără un interes privat: o invocă doar cel ocrotit, iar el o poate și confirma. De aceea B e greșită, iar C e corectă.</p>
-        <p class="foot">Explicație generată automat. Verific-o în textul articolului.</p>
+    <div id="quiz" data-state="answering">
+      <p class="crumb" id="crumb"></p>
+      <h1 class="qtext" id="qtext"></h1>
+
+      <div class="verdict" id="verdict" role="status">
+        <div class="vmark"><i class="vcell" aria-hidden="true"></i><span class="vword" id="vword">Greșit</span></div>
+        <p class="vsum" id="vsum"></p>
+        <p class="vnote" id="vnote"></p>
       </div>
-      <div class="ractions">
-        <button class="btn btn-primary" type="button" id="next">Grila următoare</button>
-        <div class="row">
-          <button class="btn btn-secondary" type="button" id="explain">Explică-mi greșeala</button>
-          <button class="btn btn-secondary" type="button" id="retry">Reîncearcă</button>
+
+      <fieldset class="opts" id="opts"><legend class="sr">Bifează variantele corecte</legend></fieldset>
+
+      <div class="conf pre" role="radiogroup" aria-labelledby="conf-l">
+        <span class="conf-l" id="conf-l">Cât de sigură ești?</span>
+        <div class="chips">
+          <label><input class="sr" type="radio" name="conf" value="Sigur"><span>Sigur</span></label>
+          <label><input class="sr" type="radio" name="conf" value="Cred că"><span>Cred că</span></label>
+          <label><input class="sr" type="radio" name="conf" value="Ghicesc"><span>Ghicesc</span></label>
         </div>
-        <button class="link" type="button" id="report">Raportează o eroare</button>
+      </div>
+      <div class="submitbar pre">
+        <button class="btn btn-primary btn-block" id="submit" type="button">Trimite răspunsul</button>
+        <span class="hint" id="hint">Poți bifa una, două sau trei variante.</span>
+      </div>
+      <p class="kbd pre">Taste: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> sau <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> bifează, <kbd>Enter</kbd> trimite.</p>
+
+      <div class="post">
+        <button class="btn btn-secondary btn-block artbtn" type="button" id="openArt"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg><span id="artBtnL">Vezi art. 1.248 C.civ.</span></button>
+        <div class="ai" id="ai" role="region" aria-label="Explicație">
+          <span class="label" id="aiL">Explicația greșelii</span>
+          <p id="aiT"></p>
+          <p class="foot">Explicație generată automat. Verific-o în textul articolului.</p>
+        </div>
+        <div class="ractions">
+          <button class="btn btn-primary" type="button" id="next">Grila următoare</button>
+          <div class="row">
+            <button class="btn btn-secondary" type="button" id="explain">Explică-mi greșeala</button>
+            <button class="btn btn-secondary" type="button" id="retry">Reîncearcă</button>
+          </div>
+        </div>
+        <p class="kbd">Apasă <kbd>N</kbd> pentru grila următoare.</p>
       </div>
     </div>
+  </div>
+
+  <aside class="spanel" id="spanel" aria-labelledby="sp-t">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sp-head"><h2 id="sp-t">Sesiunea de azi<span class="modetag" id="modetag">Învățare</span></h2>
+      <button class="icon-btn sp-close" type="button" id="closePanel" aria-label="Închide panoul sesiunii"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="scells" id="panelCells" aria-hidden="true"></div>
+    <p class="sp-cap" id="panelCap"></p>
+    <div class="sp-stats" id="spStats"></div>
+    <div class="sp-timer" id="spTimer" hidden>
+      <div><span class="lab" id="spTimerL">Timp scurs</span><span class="n" id="spTimerV">00:00</span></div>
+      <button class="btn btn-secondary btn-sm" type="button" id="pause"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><span>Pauză</span></button>
+    </div>
+    <div class="sp-actions">
+      <button class="btn btn-secondary btn-sm mark" type="button" id="mark" aria-pressed="false"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg><span>Marchează grila</span></button>
+      <button class="link" type="button" id="report">Raportează o eroare</button>
+    </div>
+  </aside>
   </div>
 
   <aside class="art" id="art" aria-labelledby="art-t" tabindex="-1">
     <div class="grab" aria-hidden="true"></div>
-    <div class="art-top"><span class="label">Codul civil, Cartea a V-a</span>
+    <div class="art-top"><span class="label" id="artBook">Codul civil</span>
       <button class="icon-btn" type="button" id="closeArt" aria-label="Închide articolul"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="art-num" aria-hidden="true"><span class="art-art">Art.</span><span class="art-digits">1.248</span></div>
-    <h2 id="art-t"><span class="sr">Art. 1.248, </span>Nulitatea relativă</h2>
-    <ol class="alins">
-      <li data-al="1"><span class="al-n">(1)</span><span>Nulitatea relativă poate fi invocată numai de cel al cărui interes este ocrotit prin dispoziția legală încălcată.<span class="al-flag"></span></span></li>
-      <li data-al="2"><span class="al-n">(2)</span><span>Nulitatea relativă nu poate fi invocată din oficiu de instanța de judecată.<span class="al-flag"></span></span></li>
-      <li data-al="3"><span class="al-n">(3)</span><span>Nulitatea relativă poate fi acoperită prin confirmare, în condițiile legii.<span class="al-flag"></span></span></li>
-    </ol>
+    <div class="art-num" aria-hidden="true"><span class="art-art">Art.</span><span class="art-digits" id="artNum">1.248</span></div>
+    <h2 id="art-t"></h2>
+    <ol class="alins" id="alins"></ol>
     <p class="art-meta"><b>Text demonstrativ, de verificat.</b><br>În vigoare la 01.12.2026.</p>
   </aside>
-  </div>
+</section>
+
+<!-- ============ GATA ============ -->
+<section class="screen" data-screen="gata" aria-labelledby="h-gata">
+  <span class="label">Sesiunea de azi</span>
+  <h1 class="h1" id="h-gata" style="margin-top:8px">Ai terminat 3 grile</h1>
+  <p class="gsub" id="gsub"></p>
+  <div class="tally" id="tally"></div>
+  <div class="gcells"><div class="scells" id="gataCells" aria-hidden="true"></div><span class="cap" id="gataCap"></span></div>
+  <div class="sec" id="reviewSec"><h2 class="h2">Grilele tale</h2><ul class="list" id="review"></ul></div>
+  <div class="sec"><h2 class="h2">De recapitulat</h2><ul class="list" id="recap"></ul></div>
+  <div class="tomorrow"><span class="ic"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span><b style="font-weight:600">Mâine repeți 12 grile.</b><br><span class="small muted">Le alegem după ce ai greșit și după ce e pe cale să se uite.</span></span></div>
+  <div class="gata-go"><a class="btn btn-primary btn-block" href="#acasa" id="homeBtn">Înapoi acasă</a></div>
 </section>
 
 <!-- ============ PROGRES ============ -->
@@ -510,6 +677,11 @@ body.focus .toast{bottom:24px}
 </nav>
 
 <div class="scrim" id="scrim"></div>
+<div class="confirm" id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cf-t" aria-describedby="cf-d">
+  <h2 id="cf-t">Ieși din sesiune?</h2>
+  <p id="cf-d">Progresul tău se păstrează.</p>
+  <div class="row"><button class="btn btn-secondary" type="button" id="stay">Rămân</button><button class="btn btn-primary" type="button" id="leave">Ieși</button></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -567,70 +739,298 @@ state[TODAY]=1;
 /* ---------- toast ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600);}
 
-/* ---------- grila ---------- */
-const quiz=$('#quiz'), CORRECT=['A','C'], AL={A:1,B:2,C:3};
-const inputs=$$('.opt input'), radios=$$('input[name=conf]');
-const S={sel:['A','B'],conf:'Cred că',animate:false};
-function syncAnswering(){
-  quiz.classList.remove('anim');
-  inputs.forEach(i=>{i.disabled=false;i.checked=S.sel.includes(i.value);});
-  radios.forEach(r=>r.checked=r.value===S.conf);
-  $('#ai').classList.remove('on');
-  validate();
+/* ---------- grile (demo: 14, 15, 16 din 38) ---------- */
+const Q=[
+ {n:14,crumb:'Drept civil › Actul juridic civil › Nulitatea',src:'Admitere INM 2023',inst:'Nulitatea',
+  text:'Nulitatea relativă a contractului:',correct:['A','C'],
+  o:{A:'poate fi invocată numai de cel al cărui interes este ocrotit prin dispoziția legală încălcată;',B:'poate fi invocată din oficiu de instanța judecătorească;',C:'poate fi acoperită prin confirmare, expresă sau tacită.'},
+  e:{A:'<b>Art. 1.248 alin. (1) C.civ.</b>: nulitatea relativă poate fi invocată numai de cel al cărui interes este ocrotit.',
+     B:'<b>Art. 1.248 alin. (2) C.civ.</b>: nulitatea relativă nu poate fi invocată din oficiu. Instanța e obligată să invoce din oficiu doar nulitatea absolută (art. 1.247 alin. (3)).',
+     C:'<b>Art. 1.248 alin. (3) C.civ.</b>: nulitatea relativă poate fi acoperită prin confirmare.'},
+  ai:'Ai tratat nulitatea relativă ca pe cea absolută. Doar nulitatea absolută se invocă din oficiu. Nulitatea relativă apără un interes privat: o invocă doar cel ocrotit, iar el o poate și confirma.',
+  art:{num:'1.248',book:'Codul civil, Cartea a V-a',title:'Nulitatea relativă',items:[
+    {n:'(1)',t:'Nulitatea relativă poate fi invocată numai de cel al cărui interes este ocrotit prin dispoziția legală încălcată.',k:'A'},
+    {n:'(2)',t:'Nulitatea relativă nu poate fi invocată din oficiu de instanța de judecată.',k:'B'},
+    {n:'(3)',t:'Nulitatea relativă poate fi acoperită prin confirmare, în condițiile legii.',k:'C'}]}},
+ {n:15,crumb:'Drept civil › Persoanele › Capacitatea de exercițiu',src:'Grilă de antrenament',inst:'Persoanele',
+  text:'Capacitatea deplină de exercițiu începe, de regulă:',correct:['A','C'],
+  o:{A:'la data când persoana devine majoră, adică la 18 ani;',B:'la 14 ani;',C:'prin căsătoria minorului, în condițiile legii.'},
+  e:{A:'<b>Art. 38 C.civ.</b>: capacitatea deplină de exercițiu începe la data când persoana devine majoră, adică la împlinirea vârstei de 18 ani.',
+     B:'<b>Art. 41 alin. (1) C.civ.</b>: la 14 ani minorul are capacitate de exercițiu restrânsă, nu deplină.',
+     C:'<b>Art. 39 alin. (1) C.civ.</b>: minorul dobândește, prin căsătorie, capacitatea deplină de exercițiu.'},
+  ai:'Regula e majoratul, la 18 ani. Excepția e căsătoria minorului, care îi dă capacitate deplină. La 14 ani minorul are doar capacitate restrânsă.',
+  art:{num:'38',book:'Codul civil, Cartea I',title:'Începutul capacității de exercițiu',items:[
+    {n:'(1)',t:'Capacitatea de exercițiu deplină începe la data când persoana devine majoră.',k:'A'},
+    {n:'(2)',t:'Persoana devine majoră la împlinirea vârstei de 18 ani.',k:''},
+    {n:'Art. 39 alin. (1)',t:'Minorul dobândește, prin căsătorie, capacitatea deplină de exercițiu.',k:'C',rel:true},
+    {n:'Art. 41 alin. (1)',t:'Minorul care a împlinit vârsta de 14 ani are capacitatea de exercițiu restrânsă.',k:'B',rel:true}]}},
+ {n:16,crumb:'Drept civil › Prescripția extinctivă › Termenele',src:'Grilă de antrenament',inst:'Prescripția',
+  text:'Termenul general de prescripție extinctivă este de:',correct:['A'],
+  o:{A:'3 ani;',B:'10 ani;',C:'1 an.'},
+  e:{A:'<b>Art. 2.517 C.civ.</b>: termenul general de prescripție este de 3 ani, dacă legea nu prevede alt termen.',
+     B:'Termenul de 10 ani e o excepție, de exemplu pentru drepturile reale care nu sunt declarate imprescriptibile (<b>art. 2.518 pct. 1 C.civ.</b>).',
+     C:'Termenul general e de 3 ani. Un termen de 1 an se aplică doar unor cazuri speciale prevăzute de lege.'},
+  ai:'Regula e 3 ani (art. 2.517). Termenele mai lungi sau mai scurte sunt excepții și apar doar unde legea le prevede expres.',
+  art:{num:'2.517',book:'Codul civil, Cartea a VI-a',title:'Termenul general de 3 ani',items:[
+    {n:'',t:'Termenul prescripției este de 3 ani, dacă legea nu prevede un alt termen.',k:'A'},
+    {n:'Art. 2.518 pct. 1',t:'Prin excepție, se prescrie în termen de 10 ani dreptul la acțiune privitor la drepturile reale care nu sunt declarate prin lege imprescriptibile ori nu sunt supuse altui termen de prescripție.',k:'B',rel:true}]}}
+];
+const SEED='oookooookooko'; // grilele 1–13: 10 corecte, 3 greșite
+const PREF_KEY='lexgrile.prefs';
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');return {mode:p.mode==='examen'?'examen':'invatare',timer:['cron','limit'].includes(p.timer)?p.timer:'none'};}catch(e){return {mode:'invatare',timer:'none'};}}
+function savePrefs(p){try{localStorage.setItem(PREF_KEY,JSON.stringify(p));}catch(e){}}
+const LIMIT=60;
+const S={started:false,finished:false,mode:'invatare',timer:'none',idx:0,answers:[],results:[],sel:[],conf:null,left:LIMIT,elapsed:0,paused:false,marked:new Set(),animate:false};
+function newSession(p,demoPreselect){
+  Object.assign(S,{started:true,finished:false,mode:p.mode,timer:p.timer,idx:0,answers:[],sel:demoPreselect?['A','B']:[],conf:demoPreselect?'Cred că':null,left:LIMIT,elapsed:0,paused:false,marked:new Set(),animate:false});
+  S.results=Array.from({length:38},(_,i)=>i<13?(SEED[i]==='k'?'ko':'ok'):null);
 }
+function ensureSession(){if(!S.started||S.finished) newSession(loadPrefs(),true);}
+const mmss=s=>{s=Math.max(0,s|0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+const andJoin=a=>a.length>1?a.slice(0,-1).join(', ')+' și '+a[a.length-1]:(a[0]||'nimic');
+const cur=()=>Q[S.idx];
+
+/* ---------- celule de sesiune ---------- */
+function cellsHTML(showExam){
+  const curI=12+S.idx+1;
+  return S.results.map((r,i)=>{
+    let c=r||''; if(r&&S.mode==='examen'&&i>=13&&!showExam) c='done';
+    const now=(i===curI&&!S.finished&&(document.body.dataset.route==='grila'||document.body.dataset.route==='rezultat'))?' now':'';
+    return `<i class="${c}${now}"></i>`;
+  }).join('');
+}
+function counts(){let ok=0,ko=0,skip=0;S.results.forEach(r=>{if(r==='ok')ok++;else if(r==='ko')ko++;else if(r==='skip')skip++;});return {ok,ko,skip,done:ok+ko+skip};}
+
+/* ---------- start ---------- */
+const startCells=$('#startCells');
+function renderStart(){
+  const p=loadPrefs();
+  $$('input[name=mode]').forEach(i=>i.checked=i.value===(S.started&&!S.finished?S.mode:p.mode));
+  $$('input[name=timer]').forEach(i=>i.checked=i.value===(S.started&&!S.finished?S.timer:p.timer));
+  const tmp=S.started&&!S.finished?S.results:Array.from({length:38},(_,i)=>i<13?(SEED[i]==='k'?'ko':'ok'):null);
+  const ci=S.started&&!S.finished?13+S.idx:13;
+  startCells.innerHTML=tmp.map((r,i)=>`<i class="${r||''}${i===ci?' now':''}"></i>`).join('');
+  const inProg=S.started&&!S.finished;
+  $('#resume').hidden=!inProg;
+  if(inProg) $('#resume').innerHTML=`Ai o sesiune începută, la <b>grila ${cur().n} din 38</b>. Progresul tău e păstrat.`;
+  $('#startCap').textContent=inProg?`Ai rezolvat ${counts().done} din 38. Continui cu grila ${cur().n}.`:'Ai rezolvat deja 13. Continui cu grila 14.';
+  $('#startBtn').textContent=inProg?'Continuă sesiunea':'Începe';
+  $('#restartBtn').hidden=!inProg;
+}
+function readChoices(){return {mode:($$('input[name=mode]').find(i=>i.checked)||{value:'invatare'}).value,timer:($$('input[name=timer]').find(i=>i.checked)||{value:'none'}).value};}
+$$('input[name=mode],input[name=timer]').forEach(i=>i.addEventListener('change',()=>{const c=readChoices();savePrefs(c);if(S.started&&!S.finished){S.mode=c.mode;S.timer=c.timer;}}));
+$('#startBtn').addEventListener('click',()=>{
+  const c=readChoices(); savePrefs(c);
+  if(S.started&&!S.finished){S.mode=c.mode;S.timer=c.timer;S.paused=false;go(S.answers[S.idx]&&S.mode==='invatare'?'#rezultat':'#grila');return;}
+  newSession(c,true); go('#grila');
+});
+$('#restartBtn').addEventListener('click',()=>{const c=readChoices();savePrefs(c);newSession(c,true);go('#grila');});
+
+/* ---------- grila ---------- */
+const quiz=$('#quiz'), optsEl=$('#opts'), radios=$$('input[name=conf]');
+const CHEV2='<svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+function renderQuestion(){
+  const q=cur();
+  $('#qn').textContent=q.n;
+  $('#crumb').innerHTML=`${q.crumb}<span class="src">Sursa: ${q.src}</span>`;
+  $('#qtext').textContent=q.text;
+  optsEl.innerHTML='<legend class="sr">Bifează variantele corecte</legend>'+['A','B','C'].map((k,i)=>`
+    <label class="opt" data-k="${k}" style="--i:${i}"><input class="sr" type="checkbox" value="${k}"><span class="letter" aria-hidden="true">${k}</span>
+      <span><span class="otext">${q.o[k]}</span><span class="ostatus"></span>
+      <button type="button" class="otoggle" aria-expanded="false">${CHEV2}<span>Vezi explicația</span></button>
+      <span class="oexp">${q.e[k]}</span></span></label>`).join('');
+  optsEl.querySelectorAll('input').forEach(i=>i.addEventListener('change',validate));
+  optsEl.querySelectorAll('.otoggle').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const o=b.closest('.opt');setExp(o,b.getAttribute('aria-expanded')!=='true');}));
+  // articolul
+  $('#artBook').textContent=q.art.book; $('#artNum').textContent=q.art.num; $('#art-t').innerHTML=`<span class="sr">Art. ${q.art.num}, </span>${q.art.title}`;
+  $('#alins').innerHTML=q.art.items.map(it=>`<li data-k="${it.k}"${it.rel?' class="rel"':''}><span class="al-n"${it.rel?' style="grid-column:1 / -1;font-size:15px"':''}>${it.n}</span><span${it.rel?' style="grid-column:1 / -1"':''}>${it.t}<span class="al-flag"></span></span></li>`).join('');
+  $('#artBtnL').textContent=`Vezi art. ${q.art.num} C.civ.`;
+  $('#aiT').textContent=q.ai;
+  $('#next').textContent=S.idx<Q.length-1?'Grila următoare':'Vezi rezumatul';
+}
+function optInputs(){return [...optsEl.querySelectorAll('input')];}
 function validate(){
-  S.sel=inputs.filter(i=>i.checked).map(i=>i.value);
+  S.sel=optInputs().filter(i=>i.checked).map(i=>i.value);
   const r=radios.find(r=>r.checked); S.conf=r?r.value:null;
-  const ok=S.sel.length&&S.conf;
-  $('#submit').disabled=!ok;
+  $('#submit').disabled=!(S.sel.length&&S.conf);
   $('#hint').textContent=!S.sel.length?'Bifează cel puțin o variantă.':!S.conf?'Alege cât de sigură ești.':'Poți bifa una, două sau trei variante.';
 }
-inputs.concat(radios).forEach(i=>i.addEventListener('change',validate));
-function reveal(){
-  const sel=S.sel.length?S.sel:['A','B'], cf=S.conf||'Cred că';
-  const ok=sel.length===2&&CORRECT.every(k=>sel.includes(k));
+radios.forEach(r=>r.addEventListener('change',validate));
+function showAnswering(){
+  renderQuestion();
+  quiz.classList.remove('anim'); quiz.dataset.state='answering';
+  optInputs().forEach(i=>{i.disabled=false;i.checked=S.sel.includes(i.value);});
+  radios.forEach(r=>r.checked=r.value===S.conf);
+  $('#ai').classList.remove('on');
+  validate(); updateChrome();
+}
+function grade(sel){const c=cur().correct;if(!sel.length)return 'skip';return sel.length===c.length&&c.every(k=>sel.includes(k))?'ok':'ko';}
+function submit(auto){
+  const sel=S.sel.slice(), conf=S.conf;
+  const st=grade(sel);
+  S.answers[S.idx]={sel,conf,st,auto:!!auto};
+  S.results[13+S.idx]=st;
+  if(S.mode==='invatare'){S.animate=!auto||true;go('#rezultat');}
+  else { if(auto) toast(st==='skip'?'Timpul a expirat. Grila a rămas fără răspuns.':'Timpul a expirat. Am trimis ce ai bifat.'); advance(); }
+}
+function advance(){
+  if(S.idx<Q.length-1){S.idx++;S.sel=[];S.conf=null;S.left=LIMIT;go('#grila',true);}
+  else {S.finished=true;go('#gata');}
+}
+function showRevealed(){
+  renderQuestion();
+  const q=cur(); let a=S.answers[S.idx];
+  if(!a){a={sel:S.sel.length?S.sel.slice():['A','B'],conf:S.conf||'Cred că'};a.st=grade(a.sel);S.answers[S.idx]=a;S.results[13+S.idx]=a.st;}
+  const sel=a.sel, cf=a.conf;
   let firstWrong=null;
-  $$('.opt').forEach(o=>{
-    const k=o.dataset.k, c=CORRECT.includes(k), p=sel.includes(k);
+  optsEl.querySelectorAll('.opt').forEach(o=>{
+    const k=o.dataset.k, c=q.correct.includes(k), p=sel.includes(k);
     const cls=p&&c?'r-ok':p?'r-ko':c?'r-miss':'r-none';
-    o.classList.remove('r-ok','r-ko','r-miss','r-none');o.classList.add(cls);
+    o.classList.add(cls); o.querySelector('input').checked=p; o.querySelector('input').disabled=true;
     o.querySelector('.ostatus').textContent={'r-ok':'Corectă, ai bifat-o.','r-ko':'Greșită, dar ai bifat-o.','r-miss':'Corectă, dar n-ai bifat-o.','r-none':'Greșită, bine că n-ai bifat-o.'}[cls];
     if(cls==='r-ko'&&!firstWrong) firstWrong=k;
-    const li=$(`.alins li[data-al="${AL[k]}"]`);
-    li.classList.toggle('err',cls==='r-ko'||cls==='r-miss');
-    li.querySelector('.al-flag').textContent=cls==='r-ko'?`Aici ai greșit, la varianta ${k}.`:cls==='r-miss'?`Aici ai ratat varianta ${k}.`:'';
+    $$(`#alins li[data-k="${k}"]`).forEach(li=>{li.classList.toggle('err',cls==='r-ko'||cls==='r-miss');li.querySelector('.al-flag').textContent=cls==='r-ko'?`Aici ai greșit, la varianta ${k}.`:cls==='r-miss'?`Aici ai ratat varianta ${k}.`:'';});
   });
-  if(!firstWrong) firstWrong=($$('.opt').find(o=>o.classList.contains('r-miss'))||{dataset:{}}).dataset.k||null;
-  $$('.opt').forEach(o=>setExp(o,o.dataset.k===firstWrong));
-  inputs.forEach(i=>i.disabled=true);
-  const ns=!ok?1:cf==='Sigur'?3:2;
-  const and=a=>a.length>1?a.slice(0,-1).join(', ')+' și '+a[a.length-1]:a[0];
-  $('#verdict').classList.toggle('ok',ok);
-  $('#vword').textContent=ok?'Corect':'Greșit';
-  $('#vsum').textContent=`Ai bifat ${and(sel)}. Corecte sunt A și C.`;
-  $('#vnote').textContent=`Ai ales „${cf}”. ${ns===1?'Reluăm art. 1.248 mâine.':ns===2?'Reluăm art. 1.248 peste 4 zile.':'Reluăm art. 1.248 peste 12 zile.'}`;
-  $('#explain').textContent=ok?'Explică-mi grila':'Explică-mi greșeala';
-  $('.ai .label').textContent=ok?'Explicația grilei':'Explicația greșelii';
-  quiz.classList.toggle('anim',S.animate); S.animate=false;
+  if(!firstWrong){const m=optsEl.querySelector('.r-miss');firstWrong=m?m.dataset.k:null;}
+  optsEl.querySelectorAll('.opt').forEach(o=>setExp(o,o.dataset.k===firstWrong));
+  const st=a.st, ns=st!=='ok'?1:cf==='Sigur'?3:2;
+  const v=$('#verdict'); v.classList.toggle('ok',st==='ok'); v.classList.toggle('skip',st==='skip');
+  $('#vword').textContent=st==='ok'?'Corect':st==='skip'?'Fără răspuns':'Greșit';
+  $('#vsum').textContent=st==='skip'?`Timpul a expirat. Corecte sunt ${andJoin(q.correct)}.`:`Ai bifat ${andJoin(sel)}. Corecte sunt ${andJoin(q.correct)}.`;
+  $('#vnote').textContent=(cf?`Ai ales „${cf}”. `:'')+`Reluăm art. ${q.art.num} ${ns===1?'mâine':ns===2?'peste 4 zile':'peste 12 zile'}.`;
+  $('#explain').textContent=st==='ok'?'Explică-mi grila':'Explică-mi greșeala';
+  $('#aiL').textContent=st==='ok'?'Explicația grilei':'Explicația greșelii';
+  $('#ai').classList.remove('on');
+  quiz.dataset.state='revealed'; quiz.classList.toggle('anim',S.animate); S.animate=false;
+  updateChrome();
 }
-function setExp(o,open){
-  const b=o.querySelector('.otoggle'), e=o.querySelector('.oexp');
-  b.setAttribute('aria-expanded',open);e.classList.toggle('open',open);
-  b.querySelector('span').textContent=open?'Ascunde explicația':'Vezi explicația';
-}
-$$('.otoggle').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const o=b.closest('.opt');setExp(o,b.getAttribute('aria-expanded')!=='true');}));
-$('#submit').addEventListener('click',()=>{if($('#submit').disabled)return;S.animate=true;location.hash='#rezultat';});
-$('#retry').addEventListener('click',()=>{S.sel=[];S.conf=null;location.hash='#sesiune';});
-$('#next').addEventListener('click',()=>{S.sel=[];S.conf=null;location.hash='#sesiune';toast('Grila următoare e în lucru în machetă. Am reluat grila 14.');});
+function setExp(o,open){const b=o.querySelector('.otoggle'),e=o.querySelector('.oexp');b.setAttribute('aria-expanded',open);e.classList.toggle('open',open);b.querySelector('span').textContent=open?'Ascunde explicația':'Vezi explicația';}
+$('#submit').addEventListener('click',()=>{if(!$('#submit').disabled)submit(false);});
+$('#retry').addEventListener('click',()=>{S.sel=[];S.conf=null;S.left=LIMIT;go('#grila',true);});
+$('#next').addEventListener('click',advance);
 $('#explain').addEventListener('click',()=>{const a=$('#ai');a.classList.toggle('on');if(a.classList.contains('on'))a.scrollIntoView({block:'nearest',behavior:'smooth'});});
-$('#report').addEventListener('click',()=>toast('Mulțumim. Am trimis semnalarea către echipă.'));
+$('#report').addEventListener('click',()=>{closeSheets();toast('Mulțumim. Am trimis semnalarea către echipă.');});
+$('#mark').addEventListener('click',e=>{
+  const b=e.currentTarget; const on=!S.marked.has(S.idx); on?S.marked.add(S.idx):S.marked.delete(S.idx);
+  b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=on?'Grilă marcată':'Marchează grila';
+  toast(on?'Am marcat grila. O găsești la Materii.':'Am scos marcajul.');
+});
 
-/* panoul articolului */
-const art=$('#art'), scrim=$('#scrim');
-function openArt(){art.classList.add('open');scrim.classList.add('on');art.setAttribute('role','dialog');art.setAttribute('aria-modal','true');setTimeout(()=>$('#closeArt').focus(),50);}
-function closeArt(){if(!art.classList.contains('open'))return;art.classList.remove('open');scrim.classList.remove('on');art.removeAttribute('aria-modal');$('#openArt').focus({preventScroll:true});}
-$('#openArt').addEventListener('click',openArt);$('#closeArt').addEventListener('click',closeArt);scrim.addEventListener('click',closeArt);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArt();});
+/* ---------- cadrul sesiunii: progres, panou, timer ---------- */
+function updateChrome(){
+  const c=counts(), q=cur();
+  const pos=12+S.idx+1+(quiz.dataset.state==='revealed'?1:0);
+  $('#sbar').style.width=(pos/38*100)+'%'; $('#sbarWrap').setAttribute('aria-valuenow',pos);
+  $('#panelCells').innerHTML=cellsHTML(false);
+  $('#panelCap').textContent=`${c.done} din 38 rezolvate`;
+  $('#modetag').textContent=S.mode==='examen'?'Examen':'Învățare';
+  if(S.mode==='examen'){
+    $('#spStats').innerHTML=`<div><span class="n">${c.done}</span><span class="lab">Răspunse</span></div><div><span class="n">${38-c.done}</span><span class="lab">Rămase</span></div>`;
+  } else {
+    $('#spStats').innerHTML=`<div class="ok"><span class="n">${c.ok}</span><span class="lab">Corecte</span></div><div class="ko"><span class="n">${c.ko+c.skip}</span><span class="lab">Greșite</span></div>`;
+  }
+  const mk=S.marked.has(S.idx); $('#mark').setAttribute('aria-pressed',mk); $('#mark').querySelector('span').textContent=mk?'Grilă marcată':'Marchează grila';
+  updateTimer();
+}
+function updateTimer(){
+  const on=S.timer!=='none', lim=S.timer==='limit', ans=quiz.dataset.state==='answering';
+  $('#tchip').hidden=!on; $('#spTimer').hidden=!on; $('#tline').hidden=!(lim&&ans);
+  if(!on) return;
+  const val=lim?(ans?S.left:S.left):S.elapsed;
+  const warn=lim&&ans&&S.left<=10;
+  $('#tchipv').textContent=S.paused?'Pauză':mmss(val);
+  $('#tchip').classList.toggle('warn',warn); $('#tchip').classList.toggle('paused',S.paused);
+  $('#spTimerV').textContent=mmss(val); $('#spTimer').classList.toggle('warn',warn);
+  $('#spTimerL').textContent=lim?(ans?'Timp rămas':'Grilă trimisă'):'Timp scurs';
+  $('#tline').classList.toggle('warn',warn); $('#tlinei').style.width=(S.left/LIMIT*100)+'%';
+  const pb=$('#pause'); pb.querySelector('span').textContent=S.paused?'Continuă':'Pauză';
+  pb.querySelector('svg').innerHTML=S.paused?'<path d="M8 5l11 7-11 7z"/>':'<path d="M9 6v12M15 6v12"/>';
+}
+$('#pause').addEventListener('click',()=>{S.paused=!S.paused;updateTimer();});
+$('#tchip').addEventListener('click',()=>{});
+setInterval(()=>{
+  const r=document.body.dataset.route;
+  if(!S.started||S.finished||S.paused||S.timer==='none') return;
+  if(r!=='grila'&&r!=='rezultat') return;
+  if($('#confirm').classList.contains('open')) return;
+  S.elapsed++;
+  if(S.timer==='limit'&&r==='grila'&&quiz.dataset.state==='answering'){
+    S.left--;
+    if(S.left<=0){S.left=0;updateTimer();validate();submit(true);return;}
+  }
+  updateTimer();
+},1000);
+
+/* foi: articol, panou */
+const art=$('#art'), scrim=$('#scrim'), spanel=$('#spanel');
+let lastFocus=null;
+function openSheet(el,focusEl){lastFocus=document.activeElement;el.classList.add('open');scrim.classList.add('on');setTimeout(()=>focusEl&&focusEl.focus(),60);}
+function closeSheets(){[art,spanel].forEach(el=>el.classList.remove('open'));if(!$('#confirm').classList.contains('open'))scrim.classList.remove('on');$('#openPanel').setAttribute('aria-expanded','false');}
+$('#openArt').addEventListener('click',()=>openSheet(art,$('#closeArt')));
+$('#closeArt').addEventListener('click',()=>{closeSheets();lastFocus&&lastFocus.focus({preventScroll:true});});
+$('#openPanel').addEventListener('click',()=>{$('#openPanel').setAttribute('aria-expanded','true');openSheet(spanel,$('#closePanel'));});
+$('#closePanel').addEventListener('click',()=>{closeSheets();$('#openPanel').focus();});
+scrim.addEventListener('click',()=>{closeSheets();closeConfirm();});
+
+/* confirmare la ieșire */
+const confirmEl=$('#confirm'); let pending=null;
+function inSession(){const r=document.body.dataset.route;return S.started&&!S.finished&&(r==='grila'||r==='rezultat');}
+function askLeave(href){pending=href;closeSheets();confirmEl.classList.add('open');scrim.classList.add('on');setTimeout(()=>$('#stay').focus(),60);}
+function closeConfirm(){confirmEl.classList.remove('open');if(!art.classList.contains('open')&&!spanel.classList.contains('open'))scrim.classList.remove('on');}
+$('#stay').addEventListener('click',()=>{closeConfirm();pending=null;});
+$('#leave').addEventListener('click',()=>{closeConfirm();const h=pending;pending=null;go(h||'#acasa');});
+document.addEventListener('click',e=>{
+  const leave=e.target.closest('[data-leave]');
+  if(leave){e.preventDefault();if(inSession())askLeave(leave.dataset.leave);else go(leave.dataset.leave);return;}
+  const a=e.target.closest('a[href^="#"]');
+  if(!a||!inSession()) return;
+  const h=a.getAttribute('href');
+  if(['#grila','#rezultat','#gata'].includes(h)) return;
+  e.preventDefault(); askLeave(h);
+},true);
+
+/* tastatură */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeSheets();closeConfirm();return;}
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  if(confirmEl.classList.contains('open')||art.classList.contains('open')) return;
+  const r=document.body.dataset.route, k=e.key.toLowerCase(), t=e.target;
+  if(r==='grila'&&quiz.dataset.state==='answering'){
+    const map={'1':'A','2':'B','3':'C','a':'A','b':'B','c':'C'};
+    if(map[k]){const i=optInputs().find(i=>i.value===map[k]);if(i&&!i.disabled){i.checked=!i.checked;validate();}e.preventDefault();return;}
+    if(e.key==='Enter'&&!(t.closest&&t.closest('button,a'))){if(!$('#submit').disabled){e.preventDefault();submit(false);}}
+  } else if(r==='rezultat'&&k==='n'){e.preventDefault();advance();}
+});
+
+/* ---------- rezumat ---------- */
+function renderGata(){
+  if(!S.answers.filter(Boolean).length){
+    newSession(loadPrefs(),false);
+    S.answers=[{sel:['A','B'],conf:'Cred că',st:'ko'},{sel:['A','C'],conf:'Sigur',st:'ok'},{sel:['A'],conf:'Cred că',st:'ok'}];
+    S.answers.forEach((a,i)=>S.results[13+i]=a.st); S.idx=2; S.finished=true; S.elapsed=S.timer!=='none'?151:0;
+  }
+  const ans=S.answers.map((a,i)=>a?{...a,q:Q[i]}:null).filter(Boolean);
+  const ok=ans.filter(a=>a.st==='ok').length, ko=ans.filter(a=>a.st==='ko').length, sk=ans.filter(a=>a.st==='skip').length;
+  $('#h-gata').textContent=`Ai terminat ${ans.length} grile`;
+  $('#gsub').textContent=`Grilele ${ans[0].q.n}–${ans[ans.length-1].q.n} din sesiunea de azi. Celelalte ${38-ans[ans.length-1].q.n} te așteaptă când vrei.`;
+  $('#tally').innerHTML=`<div class="ok"><span class="n">${ok}</span><span class="lab">Corecte</span></div><div class="ko"><span class="n">${ko}</span><span class="lab">Greșite</span></div>`+
+    (sk?`<div><span class="n">${sk}</span><span class="lab">Fără răspuns</span></div>`:'')+
+    (S.timer!=='none'?`<div><span class="n">${mmss(S.elapsed)}</span><span class="lab">Timp</span></div>`:'');
+  $('#gataCells').innerHTML=cellsHTML(true);
+  const c=counts(); $('#gataCap').textContent=`${c.done} din 38 rezolvate azi, ${c.ok} corecte.`;
+  const showReview=S.mode==='examen';
+  $('#reviewSec').hidden=!showReview;
+  if(showReview){
+    $('#review').innerHTML=ans.map((a,i)=>`<li>
+      <button class="lrow" type="button" aria-expanded="false" aria-controls="rv-${i}"><i class="cell ${a.st==='ok'?'s3':a.st==='ko'?'s1':'skip'}" aria-hidden="true"></i>
+        <span class="tx"><span class="t1">Grila ${a.q.n}, ${a.q.inst}</span><span class="t2">${a.st==='ok'?'Corectă':a.st==='ko'?'Greșită':'Fără răspuns'}. Ai bifat ${andJoin(a.sel)}, corecte sunt ${andJoin(a.q.correct)}.</span></span>${CHEV2}</button>
+      <div class="lbody" id="rv-${i}"><p>${a.q.text}</p>${['A','B','C'].map(k=>`<p><b>${k}.</b> ${a.q.e[k]}</p>`).join('')}</div></li>`).join('');
+    $$('#review .lrow').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);$('#'+b.getAttribute('aria-controls')).classList.toggle('open',o);b.querySelector('span.t2');}));
+  }
+  const miss=ans.filter(a=>a.st!=='ok');
+  $('#recap').innerHTML=miss.length?miss.map(a=>`<li><a class="lrow" href="#materii"><i class="cell s1" aria-hidden="true"></i><span class="tx"><span class="t1">${a.q.inst}</span><span class="t2">${a.st==='skip'?'Fără răspuns':'Ai greșit'} grila ${a.q.n}. Vezi instituția la Materii.</span></span>${CHEV2}</a></li>`).join('')
+    :`<li><div class="lrow"><i class="cell s3" aria-hidden="true"></i><span class="tx"><span class="t1">Nimic de recapitulat</span><span class="t2">Ai răspuns corect la toate grilele.</span></span></div></li>`;
+}
 
 /* ---------- Progres: banda ---------- */
 function renderBand(){
@@ -711,18 +1111,20 @@ accordion($('#subjProg'),false,false);
 accordion($('#subjList'),true,true);
 
 /* ---------- rutare ---------- */
-const ROUTES=['acasa','sesiune','rezultat','progres','materii'];
+const ROUTES=['acasa','sesiune','grila','rezultat','gata','progres','materii'];
+function go(h,force){if(location.hash===h){if(force)route();}else location.hash=h;}
 function route(){
   let r=location.hash.slice(1); if(!ROUTES.includes(r)) r='acasa';
   document.body.dataset.route=r;
-  const scr=r==='rezultat'?'sesiune':r;
+  const scr=r==='rezultat'?'grila':r;
   $$('.screen').forEach(s=>s.classList.toggle('on',s.dataset.screen===scr));
-  document.body.classList.toggle('focus',scr==='sesiune');
-  $$('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===scr));
-  $$('[data-nav]').forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','page');});
-  art.classList.remove('open');scrim.classList.remove('on');
-  if(r==='sesiune'){quiz.dataset.state='answering';syncAnswering();}
-  if(r==='rezultat'){quiz.dataset.state='revealed';reveal();}
+  const nav=['sesiune','grila','rezultat','gata'].includes(r)?'sesiune':r;
+  $$('[data-nav]').forEach(a=>{if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  closeSheets(); closeConfirm();
+  if(r==='sesiune') renderStart();
+  if(r==='grila'){ensureSession();showAnswering();}
+  if(r==='rezultat'){ensureSession();showRevealed();}
+  if(r==='gata') renderGata();
   if(r==='progres'){renderMap();renderBand();}
   window.scrollTo(0,0);
 }
